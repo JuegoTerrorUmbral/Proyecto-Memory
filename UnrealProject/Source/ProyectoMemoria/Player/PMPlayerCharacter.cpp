@@ -98,23 +98,47 @@ void APMPlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 	// El mapa natural usa World Partition y algunos GameModes pueden reutilizar
-	// un punto de spawn antiguo. Garantiza que el jugador comience sobre el
-	// Landscape, dejando que la gravedad lo coloque sobre el terreno.
-	if (GetWorld() && GetWorld()->GetMapName().Contains(TEXT("L_Campus_Natural"))
-		&& GetActorLocation().Z < 5000.0f)
+	// un punto de spawn antiguo. Apoya al jugador sobre el suelo real; solo si
+	// el terreno aún no está cargado lo deja caer desde una altura segura.
+	if (GetWorld() && GetWorld()->GetMapName().Contains(TEXT("L_Campus_Natural")))
 	{
+		constexpr float SafeDropZ = 10000.0f;
 		FVector SafeLocation = GetActorLocation();
-		SafeLocation.Z = 10000.0f;
+		FVector Ground;
+		const bool bFoundGround = FindGroundBelow(SafeLocation + FVector(0.0f, 0.0f, 300.0f), Ground)
+			|| FindGroundBelow(FVector(SafeLocation.X, SafeLocation.Y, SafeDropZ), Ground);
+		SafeLocation.Z = bFoundGround
+			? Ground.Z + GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 5.0f
+			: SafeDropZ;
 		SetActorLocation(SafeLocation, false, nullptr, ETeleportType::TeleportPhysics);
-		UE_LOG(LogTemp, Log, TEXT("Natural campus spawn corrected to Z=%.1f"), SafeLocation.Z);
+		UE_LOG(LogTemp, Log, TEXT("Natural campus spawn corrected to Z=%.1f (ground found: %s)"),
+			SafeLocation.Z, bFoundGround ? TEXT("yes") : TEXT("no"));
 	}
 	ApplyMovementSpeed();
+}
+
+bool APMPlayerCharacter::FindGroundBelow(const FVector& Start, FVector& OutGround) const
+{
+	if (!GetWorld())
+	{
+		return false;
+	}
+	FCollisionQueryParams QueryParams(SCENE_QUERY_STAT(PMFindGround), false, this);
+	FHitResult Hit;
+	const FVector End(Start.X, Start.Y, FallDeathZ);
+	if (!GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Pawn, QueryParams)
+		|| Hit.bStartPenetrating)
+	{
+		return false;
+	}
+	OutGround = Hit.ImpactPoint;
+	return true;
 }
 
 void APMPlayerCharacter::Tick(const float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	if (!bDeathHandled && GetActorLocation().Z < -300.0f)
+	if (!bDeathHandled && GetActorLocation().Z < FallDeathZ)
 	{
 		bDeathHandled = true;
 		UE_LOG(LogTemp, Log, TEXT("Player fell below kill threshold at Z=%.1f"), GetActorLocation().Z);

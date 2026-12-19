@@ -24,6 +24,12 @@ class PROYECTOMEMORIA_API APMPlayerCharacter : public ACharacter
 public:
 	APMPlayerCharacter();
 
+	/** Altura de muerte por caída; debe quedar por debajo del cauce del campus. */
+	static constexpr float FallDeathZ = -2000.0f;
+
+	/** Busca el suelo que bloquea al jugador en la vertical de Start. */
+	bool FindGroundBelow(const FVector& Start, FVector& OutGround) const;
+
 	/** Activa o desactiva la velocidad de carrera. */
 	UFUNCTION(BlueprintCallable, Category = "ProyectoMemoria|Player|Movement")
 	void SetSprinting(bool bEnabled);

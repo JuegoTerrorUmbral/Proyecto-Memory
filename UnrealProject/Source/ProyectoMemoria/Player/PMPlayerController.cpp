@@ -22,6 +22,7 @@
 #include "Engine/GameViewportClient.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/GameModeBase.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Kismet/GameplayStatics.h"
@@ -86,24 +87,34 @@ void APMPlayerController::BeginPlay()
 	EnsureTestMemoryPickup();
 	if (GetWorld())
 	{
-		if (ADirectionalLight* Sun = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-45.0f, -35.0f, 0.0f)))
+		// Iluminación de respaldo: solo para mapas que no traen la suya.
+		const bool bMapHasSun = static_cast<bool>(TActorIterator<ADirectionalLight>(GetWorld()));
+		const bool bMapHasSky = static_cast<bool>(TActorIterator<ASkyLight>(GetWorld()));
+		UE_LOG(LogPMPlayerController, Log, TEXT("Map lighting: sun=%d sky=%d"), bMapHasSun, bMapHasSky);
+		if (!bMapHasSun)
 		{
-			Sun->GetLightComponent()->SetIntensity(12.0f);
-			Sun->GetLightComponent()->SetLightColor(FLinearColor(1.0f, 0.96f, 0.88f));
-			Sun->GetLightComponent()->SetCastShadows(false);
+			if (ADirectionalLight* Sun = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-45.0f, -35.0f, 0.0f)))
+			{
+				Sun->GetLightComponent()->SetIntensity(12.0f);
+				Sun->GetLightComponent()->SetLightColor(FLinearColor(1.0f, 0.96f, 0.88f));
+				Sun->GetLightComponent()->SetCastShadows(false);
+			}
+			if (APointLight* Fill = GetWorld()->SpawnActor<APointLight>(FVector(0.0f, 0.0f, 300.0f), FRotator::ZeroRotator))
+			{
+				Fill->PointLightComponent->SetIntensity(3500.0f);
+				Fill->PointLightComponent->SetAttenuationRadius(1800.0f);
+				Fill->PointLightComponent->SetLightColor(FLinearColor(1.0f, 0.92f, 0.78f));
+				Fill->PointLightComponent->SetCastShadows(false);
+			}
 		}
-		if (ASkyLight* Sky = GetWorld()->SpawnActor<ASkyLight>(FVector(0.0f, 0.0f, 800.0f), FRotator::ZeroRotator))
+		if (!bMapHasSky)
 		{
-			Sky->GetLightComponent()->SetIntensity(6.0f);
-			Sky->GetLightComponent()->SetLightColor(FLinearColor(0.72f, 0.82f, 1.0f));
-			Sky->GetLightComponent()->SetCastShadows(false);
-		}
-		if (APointLight* Fill = GetWorld()->SpawnActor<APointLight>(FVector(0.0f, 0.0f, 300.0f), FRotator::ZeroRotator))
-		{
-			Fill->PointLightComponent->SetIntensity(3500.0f);
-			Fill->PointLightComponent->SetAttenuationRadius(1800.0f);
-			Fill->PointLightComponent->SetLightColor(FLinearColor(1.0f, 0.92f, 0.78f));
-			Fill->PointLightComponent->SetCastShadows(false);
+			if (ASkyLight* Sky = GetWorld()->SpawnActor<ASkyLight>(FVector(0.0f, 0.0f, 800.0f), FRotator::ZeroRotator))
+			{
+				Sky->GetLightComponent()->SetIntensity(6.0f);
+				Sky->GetLightComponent()->SetLightColor(FLinearColor(0.72f, 0.82f, 1.0f));
+				Sky->GetLightComponent()->SetCastShadows(false);
+			}
 		}
 	}
 
@@ -342,22 +353,40 @@ void APMPlayerController::RunAutomatedGameplaySmokeTest()
 	UE_LOG(LogPMPlayerController, Log, TEXT("AUTO_FLOW fragment count=%d"), MemoryFragmentsCollected);
 	if (FParse::Param(FCommandLine::Get(), TEXT("AutoDeath")) && PMCharacter)
 	{
-		PMCharacter->SetActorLocation(FVector(0.0f, 0.0f, -500.0f));
+		PMCharacter->SetActorLocation(FVector(0.0f, 0.0f, APMPlayerCharacter::FallDeathZ - 200.0f));
 		UE_LOG(LogPMPlayerController, Log, TEXT("AUTO_DEATH fall below kill threshold dispatched"));
 	}
 }
 
+FVector APMPlayerController::GetGroundedTestLocation(
+	const APMPlayerCharacter& PMCharacter, const float Forward, const float Right, const float HeightAboveGround) const
+{
+	FVector Location = PMCharacter.GetActorLocation()
+		+ PMCharacter.GetActorForwardVector() * Forward
+		+ PMCharacter.GetActorRightVector() * Right;
+	FVector Ground;
+	if (PMCharacter.FindGroundBelow(Location + FVector(0.0f, 0.0f, 300.0f), Ground))
+	{
+		Location.Z = Ground.Z + HeightAboveGround;
+	}
+	else
+	{
+		UE_LOG(LogPMPlayerController, Warning, TEXT("No ground found for test actor at %s"), *Location.ToString());
+	}
+	return Location;
+}
+
 void APMPlayerController::EnsureTestInteractableDoor()
 {
-	if (IsValid(TestInteractableDoor) || !GetWorld())
+	// Antes de BeginPlay el terreno puede no estar cargado; BeginPlay reintenta.
+	if (IsValid(TestInteractableDoor) || !GetWorld() || !HasActorBegunPlay())
 	{
 		return;
 	}
 	if (APMPlayerCharacter* PMCharacter = GetPMPlayerCharacter())
 	{
-		const FVector DoorLocation = PMCharacter->GetActorLocation()
-			+ PMCharacter->GetActorForwardVector() * 450.0f
-			+ PMCharacter->GetActorRightVector() * 80.0f;
+		// 80 cm es la mitad de la altura del mesh: la puerta queda apoyada.
+		const FVector DoorLocation = GetGroundedTestLocation(*PMCharacter, 450.0f, 80.0f, 80.0f);
 		FActorSpawnParameters SpawnParameters;
 		SpawnParameters.Owner = this;
 		TestInteractableDoor = GetWorld()->SpawnActor<APMInteractableDoor>(
@@ -374,7 +403,7 @@ void APMPlayerController::EnsureTestInteractableDoor()
 
 void APMPlayerController::EnsureTestMemoryPickup()
 {
-	if (IsValid(TestMemoryPickup) || !GetWorld())
+	if (IsValid(TestMemoryPickup) || !GetWorld() || !HasActorBegunPlay())
 	{
 		return;
 	}
@@ -382,10 +411,7 @@ void APMPlayerController::EnsureTestMemoryPickup()
 	{
 		// Visible al lado de la puerta, pero suficientemente separado para que el jugador
 		// pueda identificarlo y recogerlo después de abrirla.
-		const FVector PickupLocation = PMCharacter->GetActorLocation()
-			+ PMCharacter->GetActorForwardVector() * 650.0f
-			+ PMCharacter->GetActorRightVector() * 40.0f
-			+ FVector(0.0f, 0.0f, 120.0f);
+		const FVector PickupLocation = GetGroundedTestLocation(*PMCharacter, 750.0f, 40.0f, 110.0f);
 		FActorSpawnParameters SpawnParameters;
 		SpawnParameters.Owner = this;
 		TestMemoryPickup = GetWorld()->SpawnActor<APMMemoryPickup>(
@@ -397,10 +423,9 @@ void APMPlayerController::EnsureTestMemoryPickup()
 			#endif
 		}
 
-		const FVector SecondPickupLocation = PMCharacter->GetActorLocation()
-			+ PMCharacter->GetActorForwardVector() * 900.0f
-			+ PMCharacter->GetActorRightVector() * -140.0f
-			+ FVector(0.0f, 0.0f, 120.0f);
+		const FVector SecondPickupLocation = GetGroundedTestLocation(*PMCharacter, 900.0f, -140.0f, 110.0f);
+		UE_LOG(LogPMPlayerController, Log, TEXT("Runtime memory pickups spawned at %s and %s"),
+			*PickupLocation.ToString(), *SecondPickupLocation.ToString());
 		TestMemoryPickupSecond = GetWorld()->SpawnActor<APMMemoryPickup>(
 			APMMemoryPickup::StaticClass(), SecondPickupLocation, FRotator::ZeroRotator, SpawnParameters);
 		if (TestMemoryPickupSecond)

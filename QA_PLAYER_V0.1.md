@@ -840,3 +840,21 @@ reapariciÃ³n. La ruta funcional principal de v0.1 queda validada.
 
 La prueba manual de `Esc > Reiniciar partida` confirmÃ³ que el mapa reinicia
 desde el Player Start y limpia el progreso runtime.
+### Límite de muerte y aparición en el campus - 2026-12-18
+
+El límite de muerte por caída pasa de Z=-300 a Z=-2000
+(`APMPlayerCharacter::FallDeathZ`), por debajo del cauce del río (Z≈-974).
+Sustituye al valor Z=-300 de las entradas del 2026-08-04, que se conservan como
+evidencia histórica. `-AutoDeath` coloca ahora el Pawn en Z=-2200.
+
+- El Player Start de `L_Campus_Natural` está en `(10000, -5000, 785)` y el
+  jugador, la puerta y los fragmentos se apoyan sobre el suelo real.
+- Las luces de respaldo solo se crean si el mapa no trae las suyas.
+- Compilación Development Editor exitosa.
+- `-game -nullrhi -AutoStart -AutoFlow`: `fragment count=2` en
+  `L_Campus_Natural` y en `L_Developer_Testing`.
+- `-AutoDeath` en `L_Campus_Natural`: cruce del umbral, `HandlePlayerDeath` y
+  reaparición en Z=784.6.
+
+Pendiente de prueba manual: movimiento y cámara en el campus, entrar en el cauce
+sin morir y aspecto de `L_Developer_Testing` sin las luces añadidas.

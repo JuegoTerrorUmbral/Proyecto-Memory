@@ -180,6 +180,9 @@ private:
 	TObjectPtr<APMMemoryPickup> TestMemoryPickupSecond;
 
 	void RebuildSlateMenu();
+	/** Punto relativo al jugador, a HeightAboveGround cm del suelo real. */
+	FVector GetGroundedTestLocation(
+		const APMPlayerCharacter& PMCharacter, float Forward, float Right, float HeightAboveGround) const;
 	void EnsureTestInteractableDoor();
 	void EnsureTestMemoryPickup();
 	void RunAutomatedGameplaySmokeTest();
