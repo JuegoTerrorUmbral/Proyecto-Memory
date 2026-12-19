@@ -13,7 +13,7 @@
 - Autoría operativa declarada por el propietario: base inicial y línea de modelado
   3D trabajadas con Claude; rama del Player, QA, compilación reciente e integración
   parcial de Input trabajadas con Codex. Git registra los commits como
-  `unknown <jefferson.amador@ucr.ac.cr>`, por lo que esta separación se apoya en la
+  `Jefferson <jeffandres34@gmail.com>`, por lo que esta separación se apoya en la
   confirmación del propietario y en los documentos de trazabilidad, no en el campo
   Author de Git.
 - Estado: el C++ vigente, incluido salto y persistencia, ya recibió compilación
