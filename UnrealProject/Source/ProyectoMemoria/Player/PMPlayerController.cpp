@@ -16,13 +16,16 @@
 #include "Engine/DirectionalLight.h"
 #include "Engine/SkyLight.h"
 #include "Engine/PointLight.h"
+#include "Components/CapsuleComponent.h"
 #include "Components/LightComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/GameModeBase.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Kismet/GameplayStatics.h"
@@ -351,6 +354,28 @@ void APMPlayerController::RunAutomatedGameplaySmokeTest()
 		HandleInteract();
 	}
 	UE_LOG(LogPMPlayerController, Log, TEXT("AUTO_FLOW fragment count=%d"), MemoryFragmentsCollected);
+	// Los pies deben conservar su altura sobre la base de la cápsula al
+	// agacharse y al volver a levantarse.
+	const auto LogFeet = [PMCharacter](const TCHAR* Posture)
+	{
+		USkeletalMeshComponent* Mesh = PMCharacter->GetMesh();
+		Mesh->TickAnimation(0.5f, false);
+		Mesh->RefreshBoneTransforms();
+		const float BaseZ = PMCharacter->GetActorLocation().Z
+			- PMCharacter->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+		UE_LOG(LogPMPlayerController, Log, TEXT("AUTO_FLOW feet %s: mesh=%.1f ball_l=%.1f ball_r=%.1f"), Posture,
+			Mesh->GetComponentLocation().Z - BaseZ,
+			Mesh->GetBoneLocation(TEXT("ball_l")).Z - BaseZ,
+			Mesh->GetBoneLocation(TEXT("ball_r")).Z - BaseZ);
+	};
+	LogFeet(TEXT("standing"));
+	for (int32 Cycle = 0; Cycle < 2; ++Cycle)
+	{
+		PMCharacter->GetCharacterMovement()->Crouch(false);
+		LogFeet(PMCharacter->IsCrouched() ? TEXT("crouched") : TEXT("crouch failed"));
+		PMCharacter->GetCharacterMovement()->UnCrouch(false);
+		LogFeet(PMCharacter->IsCrouched() ? TEXT("uncrouch failed") : TEXT("standing again"));
+	}
 	if (FParse::Param(FCommandLine::Get(), TEXT("AutoDeath")) && PMCharacter)
 	{
 		PMCharacter->SetActorLocation(FVector(0.0f, 0.0f, APMPlayerCharacter::FallDeathZ - 200.0f));

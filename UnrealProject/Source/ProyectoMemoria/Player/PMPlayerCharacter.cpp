@@ -20,8 +20,6 @@ APMPlayerCharacter::APMPlayerCharacter()
 	bIsSprinting = false;
 	bCrouchAnimationActive = false;
 	bCrouchAnimationWalking = false;
-	StandingMeshRelativeLocation = FVector::ZeroVector;
-	bHasStandingMeshRelativeLocation = false;
 	bDeathHandled = false;
 
 	GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
@@ -176,17 +174,11 @@ void APMPlayerCharacter::OnStartCrouch(
 
 	// También cubre llamadas a Crouch hechas por un Blueprint o sistema futuro.
 	bIsSprinting = false;
-	// La cápsula conserva su base al agacharse. El mannequin debe subir la
-	// misma cantidad para que sus pies sigan apoyados sobre el suelo.
 	if (GetMesh())
 	{
-		if (!bHasStandingMeshRelativeLocation)
-		{
-			StandingMeshRelativeLocation = GetMesh()->GetRelativeLocation();
-			bHasStandingMeshRelativeLocation = true;
-		}
-		GetMesh()->SetRelativeLocation(
-			StandingMeshRelativeLocation + FVector(0.0f, 0.0f, FMath::Abs(ScaledHalfHeightAdjust)));
+		// ACharacter ya compensa la altura del mesh, pero no refresca su
+		// transform; sin esto los pies se hunden hasta el siguiente movimiento.
+		GetMesh()->UpdateComponentToWorld();
 		bCrouchAnimationActive = true;
 		bCrouchAnimationWalking = false;
 		if (CrouchIdleAnimation)
@@ -204,10 +196,7 @@ void APMPlayerCharacter::OnEndCrouch(
 	Super::OnEndCrouch(HalfHeightAdjust, ScaledHalfHeightAdjust);
 	if (GetMesh())
 	{
-		if (bHasStandingMeshRelativeLocation)
-		{
-			GetMesh()->SetRelativeLocation(StandingMeshRelativeLocation);
-		}
+		GetMesh()->UpdateComponentToWorld();
 		bCrouchAnimationActive = false;
 		bCrouchAnimationWalking = false;
 		if (DefaultAnimInstanceClass)

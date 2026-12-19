@@ -858,3 +858,21 @@ evidencia histórica. `-AutoDeath` coloca ahora el Pawn en Z=-2200.
 
 Pendiente de prueba manual: movimiento y cámara en el campus, entrar en el cauce
 sin morir y aspecto de `L_Developer_Testing` sin las luces añadidas.
+
+### Prueba manual en el campus y altura del mannequin - 2026-12-18
+
+El propietario probó la build en el Editor e informó que todo funciona, salvo
+que el personaje parecía volar. Tras agacharse y levantarse, el mesh quedaba en
+Z=-42 en lugar de Z=-96: 54 cm sobre el suelo.
+
+- Causa: `ACharacter` ya compensa el mesh al agacharse. El código guardaba la
+  posición de pie después de ese ajuste y lo sumaba otra vez.
+- Corrección: se elimina el ajuste propio y solo se refresca el transform.
+- `-AutoFlow` registra ahora `AUTO_FLOW feet`. En `L_Campus_Natural` la base del
+  mesh queda a 0.0 cm de pie, agachado y al levantarse, en dos ciclos. La
+  animación agachada hunde los pies entre 2 y 4 cm.
+- Puerta, fragmentos `2/2`, muerte y reaparición siguen correctos.
+
+Pendiente: confirmar a la vista la corrección en tercera persona. En
+`L_Developer_Testing` el personaje no pudo levantarse en el punto donde lo
+coloca la prueba; falta averiguar si hay un techo bajo en ese lugar.

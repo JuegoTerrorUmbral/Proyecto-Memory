@@ -1886,3 +1886,15 @@ otro actor. Solo quedaron tres actores de iluminacion (`Natural_Sun`,
 Se estabilizo el arranque jugable: queda un unico `PlayerStart_Campus_Natural`
 en una zona segura del campus y se eliminan duplicados al iniciar. Commit
 `8a08070`.
+
+### Punto de reanudación — 2026-12-18
+
+- Rama de trabajo: `feature/v0.1-player-cameras`, publicada en `origin`.
+- Recompilar `ProyectoMemoriaEditor` después de clonar o actualizar. Con la DLL
+  antigua, Unreal no encuentra las clases del jugador y no hay que guardar los
+  Blueprints en ese estado.
+- `a27e853`: Player Start en terreno llano, actores de prueba sobre el suelo,
+  límite de muerte en Z=-2000 y luces de respaldo condicionales.
+- Se corrigió el mannequin, que flotaba 54 cm después de agacharse y levantarse.
+- Detalle de pruebas y pendientes: últimas entradas de `QA_PLAYER_V0.1.md`.
+- Próximo paso: confirmar en tercera persona que los pies quedan en el suelo.
