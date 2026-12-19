@@ -11,7 +11,7 @@ fueron probados en PIE; las demás pruebas funcionales continúan pendientes.
 Estado de partida verificado:
 
 - Rama de código: feature/v0.1-player-cameras.
-- Commit base mínimo verificado: 336aa91; se admite un descendiente limpio.
+- Commit base mínimo verificado: 8dc654d; se admite un descendiente limpio.
 - Unreal Engine: 5.8.
 - Plataforma compilada: Win64 Development Editor.
 - Resultado C++ vigente más reciente: Succeeded.
@@ -34,7 +34,7 @@ Estado de partida verificado:
 La sesión se ejecutó con la base de enfriamiento encendida y HWiNFO en modo
 Sensors-only:
 
-1. Preflight 19/19 PASS y worktree limpio sobre `8e0aaba`.
+1. Preflight 19/19 PASS y worktree limpio sobre `4c1027d`.
 2. Unreal abrió sin recompilar y el mapa informó 0 errores y 0 advertencias.
 3. Se completó únicamente la sección 5; MCP leyó las 16 filas antes de guardar.
 4. `IMC_Player` se guardó y validó; Unreal cerró de forma ordenada.
@@ -46,13 +46,13 @@ térmicos.
 
 ### Sesión de BP_PlayerController completada el 2026-07-22
 
-1. Preflight 19/19 PASS y worktree limpio sobre `d569e31`.
+1. Preflight 19/19 PASS y worktree limpio sobre `f0f14b7`.
 2. Unreal abrió sin recompilar; Map Check informó 0 errores y 0 advertencias.
 3. Se completó únicamente la sección 6, con lectura de vuelta de parent, 12
    propiedades y Event Graph vacío.
 4. El Blueprint compiló con warnings-as-errors, se guardó por ruta explícita,
    pasó AssetCheck y Unreal cerró de forma ordenada.
-5. Después del commit local `81fa688`, postflight obtuvo 22/24 PASS con worktree
+5. Después del commit local `980656f`, postflight obtuvo 22/24 PASS con worktree
    limpio. Los dos FAIL son pendientes esperados: faltan `BP_PlayerCharacter`,
    `BP_GameMode_DeveloperTesting` y las pruebas QA no ejecutadas; el Output Log no
    contiene diagnósticos propios prohibidos.
@@ -64,7 +64,7 @@ preparada la sección 7, completada en la sesión siguiente.
 
 ### Sesión de BP_PlayerCharacter completada el 2026-07-22
 
-1. Preflight 19/19 PASS y worktree limpio sobre `4efac4c`.
+1. Preflight 19/19 PASS y worktree limpio sobre `dcd1952`.
 2. La base estaba encendida, HWiNFO activo y Blender cerrado. Antes de continuar
    se reportaron 41,6 °C actuales y 86 °C máximos; el pico estaba por debajo del
    límite de pausa de 90 °C.
@@ -86,7 +86,7 @@ completada el 2026-07-26.
 
 1. El cargador y la base estaban conectados, HWiNFO activo y Blender cerrado. Se
    reportaron 41 °C actuales y 46 °C máximos antes de abrir.
-2. Preflight 19/19 PASS y worktree limpio sobre `d96e173`.
+2. Preflight 19/19 PASS y worktree limpio sobre `b133b49`.
 3. Unreal abrió sin recompilar; Map Check informó 0 errores y 0 advertencias.
 4. Se completó únicamente la sección 8. MCP confirmó las dependencias y la
    ausencia del destino antes de crear.
@@ -106,7 +106,7 @@ configuración base de la sección 9 se completó en la sesión siguiente.
 
 1. La base de enfriamiento e HWiNFO estaban activos. Durante la sesión se
    reportaron 37 °C actuales y 78 °C máximos, por debajo del límite de pausa.
-2. Preflight obtuvo 19/19 PASS y el worktree estaba limpio sobre `1629eac`.
+2. Preflight obtuvo 19/19 PASS y el worktree estaba limpio sobre `7deb87c`.
 3. Se abrió únicamente `/Game/Maps/L_Developer_Testing`; el mapa estaba vacío de
    contenido jugable y no tenía Player Start.
 4. World Settings quedó con
@@ -120,7 +120,7 @@ configuración base de la sección 9 se completó en la sesión siguiente.
 7. El archivo quedó en 11648 bytes con SHA-256
    `08FECC04BD9B391F8C9CEB44CDBB784A95B3994703143C0B4225CF2BB2F822FD`.
    Unreal cerró de forma ordenada con `LogExit: Exiting`.
-8. El mapa y los cuatro documentos locales quedaron en el commit `d4d6732`.
+8. El mapa y los cuatro documentos locales quedaron en el commit `cf474c9`.
    Postflight obtuvo 23/24 PASS con worktree limpio; el único FAIL esperado son
    las 70 filas QA todavía `NOT RUN`.
 
@@ -131,7 +131,7 @@ sección 10 y debe decidir primero el layout global de la geometría.
 ### Sesión de geometría completada el 2026-07-27
 
 1. HWiNFO estaba activo y se informó una lectura inicial de 60 °C actual / 67 °C
-   máxima. Preflight obtuvo 19/19 PASS sobre `90ef65f`.
+   máxima. Preflight obtuvo 19/19 PASS sobre `e2dba30`.
 2. Se abrió únicamente `/Game/Maps/L_Developer_Testing`. No existía geometría ni
    trabajo ajeno colocado; había un solo Player Start.
 3. Se creó primero `GEO01_Floor` en `(0,0,-10)`. MCP confirmó bounds
@@ -151,7 +151,7 @@ sección 10 y debe decidir primero el layout global de la geometría.
    0/0. El archivo mide 60641 bytes y su SHA-256 es
    `05791E0B54CA19C9BB862E264BD1E4B79BB614133D8C67D4B0C0F03F6DAD81B6`.
    Unreal cerró con `LogExit: Exiting`.
-8. El mapa y estos documentos quedaron en `83644f5`. Postflight obtuvo 24/25
+8. El mapa y estos documentos quedaron en `90ce99c`. Postflight obtuvo 24/25
    PASS con worktree limpio; el único FAIL esperado eran los 61 IDs QA que en ese
    momento continuaban `NOT RUN`.
 
@@ -161,7 +161,7 @@ Esa sesión dejó preparada la sección 11, completada el mismo 2026-07-27.
 
 ### Sesión inicial PIE completada el 2026-07-27
 
-1. Preflight obtuvo 19/19 PASS con worktree limpio sobre `5e1993f`. La base de
+1. Preflight obtuvo 19/19 PASS con worktree limpio sobre `3522b4c`. La base de
    enfriamiento y HWiNFO estaban activos; antes de continuar se informaron 36 °C
    actuales y 68 °C máximos.
 2. Se abrió `/Game/Maps/L_Developer_Testing` en UE 5.8 y se realizaron dos
@@ -181,12 +181,12 @@ Esa sesión dejó preparada la sección 11, completada el mismo 2026-07-27.
    `r.MotionVectorSimulation` no se describen como un log completamente limpio.
 7. `PLR-PIE-001` y `EVC-06` quedaron en PASS mediante `EV-PIE-START-01`. No se
    guardó ni modificó ningún asset.
-8. Después del commit local `8def4bb`, postflight obtuvo 24/25 PASS con worktree
+8. Después del commit local `af4aaf1`, postflight obtuvo 24/25 PASS con worktree
    limpio. El único FAIL esperado son los 59 IDs QA todavía `NOT RUN`.
 
 ### Movimiento cardinal completado el 2026-07-27
 
-1. Preflight obtuvo 19/19 PASS con worktree limpio sobre `c2a61c3`. La base de
+1. Preflight obtuvo 19/19 PASS con worktree limpio sobre `ea8f4c1`. La base de
    enfriamiento y HWiNFO estaban activos; al finalizar se informaron 36 °C
    actuales y 68 °C máximos.
 2. En PIE normal sobre `/Game/Maps/L_Developer_Testing` se activó
@@ -206,12 +206,12 @@ Esa sesión dejó preparada la sección 11, completada el mismo 2026-07-27.
    por Git está bajo `UnrealProject/Saved/QA/PlayerV0.1/MOV-20260727/`; el log
    mide 349092 bytes y su SHA-256 es
    `4D5DB3E6A42AE27237F05E9723EBBE5201B2FBE38536292AA4B2818F489106D4`.
-7. Después del commit local `9e46365`, postflight obtuvo 24/25 PASS con worktree
+7. Después del commit local `96e7269`, postflight obtuvo 24/25 PASS con worktree
    limpio. El único FAIL esperado son los 58 IDs QA todavía `NOT RUN`.
 
 ### Movimiento diagonal completado el 2026-07-27
 
-1. Preflight obtuvo 19/19 PASS con worktree limpio sobre `352f629`. La base de
+1. Preflight obtuvo 19/19 PASS con worktree limpio sobre `87769d6`. La base de
    enfriamiento y HWiNFO estaban activos.
 2. Cada combinación inició un PIE limpio en un `startTransform` temporal sobre
    una zona abierta del mismo suelo, sin guardar ni modificar el mapa.
@@ -230,7 +230,7 @@ Esa sesión dejó preparada la sección 11, completada el mismo 2026-07-27.
    por Git está bajo `UnrealProject/Saved/QA/PlayerV0.1/DIAG-20260727/`; el log
    mide 358642 bytes y su SHA-256 es
    `16D19EB3BCB8393D8E4893EA9A9AA90398F87CB0577AE17D68988483B5338324`.
-8. Después del commit local `39352d1`, postflight obtuvo 24/25 PASS con worktree
+8. Después del commit local `2c7bfab`, postflight obtuvo 24/25 PASS con worktree
    limpio, Unreal cerrado y el Output Log reconocido. El único FAIL esperado son
    los 57 IDs QA todavía `NOT RUN`.
 
@@ -314,10 +314,10 @@ Resultado esperado:
 
 ~~~text
 ## feature/v0.1-player-cameras
-5eccd8e ... fix(player): limpiar estado al perder posesión
+26a14a4 ... fix(player): limpiar estado al perder posesión
 ~~~
 
-Un commit posterior es válido si contiene 5eccd8e y el árbol está limpio.
+Un commit posterior es válido si contiene 26a14a4 y el árbol está limpio.
 
 4. Abrir UnrealProject/ProyectoMemoria.uproject con Unreal Engine 5.8.
 5. No aceptar una conversión a otra versión del motor.

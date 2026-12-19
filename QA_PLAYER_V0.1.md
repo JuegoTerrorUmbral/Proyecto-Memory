@@ -20,7 +20,7 @@ Referencias y línea base:
 - `EDITOR_SETUP_V0.1.md`: procedimiento y criterios operativos.
 - `HANDOFF_CODEX.md`: alcance, contratos C++ y restricciones de reanudación.
 - Rama requerida: `feature/v0.1-player-cameras`.
-- Commit mínimo verificado: `336aa91`; se admite un descendiente con worktree
+- Commit mínimo verificado: `8dc654d`; se admite un descendiente con worktree
   limpio.
 - Estado al actualizar esta plantilla: seis Input Actions e `IMC_Player` existen;
   los 16 mappings están verificados y `BP_PlayerController` y
@@ -86,7 +86,7 @@ ubicación reproducible, sin secretos ni datos personales.
 | Unreal Engine | 5.8 |
 | Configuración | Win64 Development Editor |
 | Rama | `feature/v0.1-player-cameras` |
-| Commit probado | `352f629` |
+| Commit probado | `87769d6` |
 | Estado Git inicial | Worktree limpio; rama 17 commits delante de `origin/feature/v0.1-player-cameras` |
 | Mapa | `/Game/Maps/L_Developer_Testing` |
 | Teclado / ratón | W+A, W+D, S+A y S+D mediante eventos automatizados; ratón no probado funcionalmente |
@@ -112,7 +112,7 @@ assets parecen dañados, o hace falta una decisión de diseño no aprobada.
 | ID | Comprobación y criterio de aceptación | Estado | Evidencia / observado |
 |---|---|---|---|
 | PRE-01 | PC apta, con temperatura, ventiladores y consumo normales. Unreal estÃ¡ cerrado antes de revisar Git. | PASS | EV-PREFLIGHT-20260729 |
-| PRE-02 | `git status --short --branch` muestra la rama requerida y worktree limpio; `git log -1 --oneline` identifica un descendiente de `5eccd8e`. | PASS | EV-PREFLIGHT-20260729 |
+| PRE-02 | `git status --short --branch` muestra la rama requerida y worktree limpio; `git log -1 --oneline` identifica un descendiente de `26a14a4`. | PASS | EV-PREFLIGHT-20260729 |
 | PRE-03 | El proyecto abre con UE 5.8 sin conversiÃ³n. Si solicita recompilar mÃ³dulos, se cancela y se hace una compilaciÃ³n completa antes de reabrir. | PASS | EV-PREFLIGHT-20260729 |
 | PRE-04 | Enhanced Input estÃ¡ habilitado y no se habilitaron plugins adicionales de forma permanente. Si se usa MCP, `ModelContextProtocol` y `EditorToolset` se activan solo por CLI y no se agregan al `.uproject`. | PASS | EV-PREFLIGHT-20260729 |
 | PRE-05 | `Default Player Input Class = EnhancedPlayerInput` y `Default Input Component Class = EnhancedInputComponent`. | PASS | EV-PREFLIGHT-20260729 |
@@ -159,7 +159,7 @@ assets parecen dañados, o hace falta una decisión de diseño no aprobada.
 | MAP-06 | `IA_ToggleCamera` | V y Gamepad Face Button Top —Y/triángulo—; sin triggers adicionales. | PASS | EV-IMC-01 |
 | MAP-07 | `IA_Jump` | Space Bar y Gamepad Face Button Bottom —A/X—; sin triggers ni modificadores. | PASS | EV-IMC-01 |
 
-`EV-IMC-01` — sesión local del 2026-07-22 sobre `8e0aaba`: capturas del Editor,
+`EV-IMC-01` — sesión local del 2026-07-22 sobre `4c1027d`: capturas del Editor,
 lectura MCP de `defaultKeyMappings.mappings` con 16 filas antes de guardar, Output
 Log `UnrealProject/Saved/Logs/ProyectoMemoria.log`, AssetCheck del recurso y
 SHA-256 `6F602EEA54C72BE64FE327DAC86CA7623509F281268BF33574509BAFA13B6C1A`.
@@ -176,7 +176,7 @@ SHA-256 `6F602EEA54C72BE64FE327DAC86CA7623509F281268BF33574509BAFA13B6C1A`.
 | BP-06 | `BP_GameMode_DeveloperTesting` hereda de GameModeBase, usa `BP_PlayerCharacter` y `BP_PlayerController`, tiene Event Graph vacío, compila y guarda. | PASS | EV-BPGM-01 |
 | LVL-01 | `L_Developer_Testing` usa ese GameMode; hay un solo Player Start, fuera del suelo, sin `BADsize`, con espacio para cápsula de 84 × 192 cm; no hay Pawn manual ni lógica en Level Blueprint. | PASS | EV-LVL-SETUP-01; EV-GEO-LVL-01 |
 
-`EV-BPC-01` — sesión local del 2026-07-22 sobre `d569e31`: MCP confirmó el
+`EV-BPC-01` — sesión local del 2026-07-22 sobre `f0f14b7`: MCP confirmó el
 parent exacto `/Script/ProyectoMemoria.PMPlayerController`, leyó de vuelta las 12
 propiedades requeridas —`IMC_Player`, seis IA, sensibilidad X/Y 1.0, inversión Y
 false, prioridad 0 y umbral 0.25 s— y confirmó el Event Graph vacío. El Blueprint
@@ -184,7 +184,7 @@ compiló dos veces con warnings-as-errors, se guardó por ruta explícita, qued�
 sucio y pasó AssetCheck. Archivo de 22564 bytes; SHA-256
 `A9C8D639135632B2FECE4E64922596B1F4146E17E627D2303DD832EC1A5597B1`.
 
-`EV-BPCHAR-01` — sesión local del 2026-07-22 sobre `4efac4c`: MCP confirmó el
+`EV-BPCHAR-01` — sesión local del 2026-07-22 sobre `dcd1952`: MCP confirmó el
 parent exacto `/Script/ProyectoMemoria.PMPlayerCharacter`, ocho componentes
 heredados sin duplicados y `ThirdPersonCamera` unido a
 `ThirdPersonCameraBoom`. Leyó Walk/Sprint/Crouch 300/550/180, cápsula 42/96,
@@ -196,7 +196,7 @@ Archivo de 27020 bytes; SHA-256
 `59555B01BB8D82222207D58D57A444227348D31D98EB2FAED6A8868D2BBA6838`.
 No se ejecutó PIE ni se recompiló C++.
 
-`EV-BPGM-01` — sesión local del 2026-07-26 sobre `d96e173`: MCP confirmó que las
+`EV-BPGM-01` — sesión local del 2026-07-26 sobre `b133b49`: MCP confirmó que las
 dos dependencias existían y que el destino no existía antes de crear. El Blueprint
 quedó en `/Game/Blueprints/Levels/BP_GameMode_DeveloperTesting`, con parent exacto
 `/Script/Engine.GameModeBase`, `defaultPawnClass` apuntando a
@@ -210,7 +210,7 @@ Unreal cerró normalmente; no se tocó el mapa, no se ejecutó PIE ni se recompi
 C++.
 
 `EV-LVL-SETUP-01` — evidencia parcial de la sesión local del 2026-07-26 sobre
-`1629eac`: se abrió y guardó
+`7deb87c`: se abrió y guardó
 explícitamente `/Game/Maps/L_Developer_Testing`. MCP leyó
 `defaultGameMode = BP_GameMode_DeveloperTesting_C`, confirmó exactamente un
 `PlayerStart` en `(0,0,100)`, rotación `(0,0,0)` y escala `(1,1,1)`, con cápsula
@@ -241,7 +241,7 @@ ausencia de `BADsize`.
 America/Costa_Rica, operador propietario con automatización MCP de Codex, Lenovo
 83DS con Ryzen 7 8845HS, Radeon 780M, 16 GB y Windows 11; UE 5.8 Win64
 Development Editor, rama `feature/v0.1-player-cameras`, commit inicial
-`90ef65f`. Preflight 19/19 PASS, HWiNFO activo y lectura inicial informada de
+`e2dba30`. Preflight 19/19 PASS, HWiNFO activo y lectura inicial informada de
 60 °C actual / 67 °C máxima. Se abrió únicamente
 `/Game/Maps/L_Developer_Testing`. Primero se creó
 `GEO01_Floor`; su transform y sus bounds confirmaron 2000 × 2000 × 20 cm, con
@@ -273,7 +273,7 @@ La salida reproducible está en
 `UnrealProject/Saved/Logs/ProyectoMemoria.log`; Unreal cerró normalmente con
 `LogExit: Exiting`. No se ejecutó PIE, AssetCheck explícito, Hot Reload ni
 compilación C++. Los guardados iniciaron validación automática sin producir un
-resultado aprobatorio. El mapa y estos documentos quedaron en `83644f5`;
+resultado aprobatorio. El mapa y estos documentos quedaron en `90ce99c`;
 postflight sobre ese commit obtuvo 24/25 PASS con worktree limpio. El único FAIL
 eran los 61 IDs que en ese momento continuaban `NOT RUN`.
 
@@ -299,7 +299,7 @@ caso: `showdebug character`, `showdebug enhancedinput`, `show collision`,
 | PLR-MOV-005 | 12.6 | Mantener sprint, medir; soltar y volver a medir. | Objetivos 550 cm/s durante sprint y 300 cm/s al soltar; no queda sprint latente. Registrar la tolerancia aprobada o usar `BLOCKED`. | PASS | EV-MOV-SPRINT-01 |
 | PLR-MOV-006 | Handoff | Rotar la vista 90° y 180°; en cada orientación pulsar avance y laterales. | El movimiento se calcula respecto del yaw de la vista, no respecto de ejes fijos del mundo, y conserva las direcciones relativas correctas. | PASS | EV-MOV-RELATIVE-01 |
 
-`EV-PIE-START-01` — sesión local del 2026-07-27 sobre `5e1993f`, Lenovo 83DS
+`EV-PIE-START-01` — sesión local del 2026-07-27 sobre `3522b4c`, Lenovo 83DS
 con UE 5.8 Win64 Development Editor, base de enfriamiento y HWiNFO activos.
 Preflight obtuvo 19/19 PASS con worktree limpio; el propietario informó 36 °C
 actuales y 68 °C máximos antes de continuar. Se realizaron dos arranques PIE
@@ -333,14 +333,14 @@ como externos al Player. La copia preservada de esta ejecución quedó bajo
 `UnrealProject/Saved/QA/PlayerV0.1/PIE-START-20260727/`. Log final: 332942 bytes,
 SHA-256
 `DE80BE804F6F173ED1B6F4C288A64402706ABD0D4182823EA85303CA8ABC777C`.
-Después del commit local `8def4bb`, postflight obtuvo 24/25 PASS con worktree
+Después del commit local `af4aaf1`, postflight obtuvo 24/25 PASS con worktree
 limpio. El único FAIL esperado son los 59 IDs que permanecen `NOT RUN`.
 
 En esa ejecución de arranque no se probaron el caso completo W/A/S/D con
 `showdebug enhancedinput`, look, velocidades, sprint, crouch, salto, toggle
 1P/3P, espacios, mando, respawn, persistencia entre ejecuciones ni rendimiento.
 
-`EV-MOV-WASD-01` — sesión local del 2026-07-27 sobre `c2a61c3`, Lenovo 83DS
+`EV-MOV-WASD-01` — sesión local del 2026-07-27 sobre `ea8f4c1`, Lenovo 83DS
 con UE 5.8 Win64 Development Editor, teclado, base de enfriamiento y HWiNFO
 activos. Preflight obtuvo 19/19 PASS con worktree limpio. El propietario informó
 36 °C actuales y 68 °C máximos al finalizar. Se abrió
@@ -373,12 +373,12 @@ bytes, SHA-256
 `4D5DB3E6A42AE27237F05E9723EBBE5201B2FBE38536292AA4B2818F489106D4`.
 Solo `PLR-MOV-001` pasa con esta evidencia; diagonales, look, velocidades, sprint,
 crouch, salto, cámaras, espacios, mando, respawn, persistencia entre ejecuciones
-y rendimiento continúan `NOT RUN`. Después del commit local `9e46365`,
+y rendimiento continúan `NOT RUN`. Después del commit local `96e7269`,
 postflight obtuvo 24/25 PASS con worktree limpio, Unreal cerrado, estructura de
 84 IDs válida y Output Log reconocido. El único FAIL esperado son los 58 IDs que
 permanecen `NOT RUN`.
 
-`EV-MOV-DIAG-01` — sesión local del 2026-07-27 sobre `352f629`, Lenovo 83DS
+`EV-MOV-DIAG-01` — sesión local del 2026-07-27 sobre `87769d6`, Lenovo 83DS
 con UE 5.8 Win64 Development Editor, teclado, base de enfriamiento y HWiNFO
 activos. Preflight obtuvo 19/19 PASS con worktree limpio y la rama 17 commits
 delante de origin. El propietario había informado 36 °C actuales y 68 °C máximos;
@@ -426,7 +426,7 @@ describirse como libre de warnings generales. Unreal cerró con
 SHA-256
 `16D19EB3BCB8393D8E4893EA9A9AA90398F87CB0577AE17D68988483B5338324`.
 Solo `PLR-MOV-002` pasa con esta evidencia; la siguiente prueba es
-`PLR-MOV-003`. Después del commit local `39352d1`, postflight obtuvo 24/25 PASS
+`PLR-MOV-003`. Después del commit local `2c7bfab`, postflight obtuvo 24/25 PASS
 con worktree limpio, Unreal cerrado, estructura de 84 IDs válida y el Output Log
 reconocido. El único FAIL esperado son los 57 IDs todavía `NOT RUN`.
 
@@ -629,12 +629,12 @@ de esta matriz.
 
 | ID | Fecha | Commit | PC / dispositivo | PASS / FAIL / BLOCKED | Evidencias | Aprobación |
 |---|---|---|---|---|---|---|
-| SETUP-IMC-20260722 | 2026-07-22 | `8e0aaba` + cambio local IMC | Lenovo 83DS, teclado/ratón; mando no probado | 7 PASS / 0 FAIL / 0 BLOCKED; PIE NOT RUN | EV-IMC-01 | Pendiente |
-| SETUP-LVL-20260726 | 2026-07-26 | `d4d6732` | Lenovo 83DS, teclado/ratón; mando no probado | 0 PASS / 0 FAIL / 0 BLOCKED; LVL-01, geometría y PIE NOT RUN | EV-LVL-SETUP-01 parcial; postflight 23/24 | Pendiente |
-| SETUP-GEO-20260727 | 2026-07-27 | `83644f5` | Lenovo 83DS, teclado/ratón; mando no probado | 9 PASS / 0 FAIL / 0 BLOCKED; PIE NOT RUN | EV-GEO-LVL-01; postflight 24/25 | Pendiente |
-| PIE-START-20260727 | 2026-07-27 | `5e1993f` | Lenovo 83DS, sonda `W`; ratón/mando no probados | 2 PASS / 0 FAIL / 0 BLOCKED; 59 IDs NOT RUN | EV-PIE-START-01; postflight 24/25 sobre `8def4bb` | Pendiente |
-| PIE-MOV-20260727 | 2026-07-27 | `c2a61c3` | Lenovo 83DS, teclado; ratón/mando no probados | 1 PASS / 0 FAIL / 0 BLOCKED; 58 IDs NOT RUN | EV-MOV-WASD-01; postflight 24/25 sobre `9e46365` | Pendiente |
-| PIE-DIAG-20260727 | 2026-07-27 | `352f629` | Lenovo 83DS, teclado; ratón/mando no probados | 1 PASS / 0 FAIL / 0 BLOCKED; 57 IDs NOT RUN | EV-MOV-DIAG-01; postflight 24/25 sobre `39352d1` | Pendiente |
+| SETUP-IMC-20260722 | 2026-07-22 | `4c1027d` + cambio local IMC | Lenovo 83DS, teclado/ratón; mando no probado | 7 PASS / 0 FAIL / 0 BLOCKED; PIE NOT RUN | EV-IMC-01 | Pendiente |
+| SETUP-LVL-20260726 | 2026-07-26 | `cf474c9` | Lenovo 83DS, teclado/ratón; mando no probado | 0 PASS / 0 FAIL / 0 BLOCKED; LVL-01, geometría y PIE NOT RUN | EV-LVL-SETUP-01 parcial; postflight 23/24 | Pendiente |
+| SETUP-GEO-20260727 | 2026-07-27 | `90ce99c` | Lenovo 83DS, teclado/ratón; mando no probado | 9 PASS / 0 FAIL / 0 BLOCKED; PIE NOT RUN | EV-GEO-LVL-01; postflight 24/25 | Pendiente |
+| PIE-START-20260727 | 2026-07-27 | `3522b4c` | Lenovo 83DS, sonda `W`; ratón/mando no probados | 2 PASS / 0 FAIL / 0 BLOCKED; 59 IDs NOT RUN | EV-PIE-START-01; postflight 24/25 sobre `af4aaf1` | Pendiente |
+| PIE-MOV-20260727 | 2026-07-27 | `ea8f4c1` | Lenovo 83DS, teclado; ratón/mando no probados | 1 PASS / 0 FAIL / 0 BLOCKED; 58 IDs NOT RUN | EV-MOV-WASD-01; postflight 24/25 sobre `96e7269` | Pendiente |
+| PIE-DIAG-20260727 | 2026-07-27 | `87769d6` | Lenovo 83DS, teclado; ratón/mando no probados | 1 PASS / 0 FAIL / 0 BLOCKED; 57 IDs NOT RUN | EV-MOV-DIAG-01; postflight 24/25 sobre `2c7bfab` | Pendiente |
 | | | | | | | |
 
 

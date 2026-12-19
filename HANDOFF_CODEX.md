@@ -2,11 +2,18 @@
 
 ## Identificación de esta entrega
 
+### Historial reescrito — 2026-12-18
+
+Por decisión del propietario se unificó el autor de todos los commits de los tres
+repositorios. Cambiaron todos los identificadores y los citados en estos
+documentos ya son los nuevos. Las copias anteriores no sirven para hacer push:
+hay que volver a clonar los tres repositorios en cada computadora.
+
 ### Transferencia GitHub — 2026-08-09
 
-- `Proyecto-Memory`: rama `feature/v0.1-player-cameras`, HEAD `70811ae`, sincronizada con `origin`.
-- `Proyecto-Memoria-docs`: rama `main`, HEAD `d2cf72a`, sincronizada con `origin`.
-- `Modelos-3D`: rama `main`, HEAD `aba67ef`, sincronizada con `origin`.
+- `Proyecto-Memory`: rama `feature/v0.1-player-cameras`, HEAD `976716e`, sincronizada con `origin`.
+- `Proyecto-Memoria-docs`: rama `main`, HEAD `c46d1f2`, sincronizada con `origin`.
+- `Modelos-3D`: rama `main`, HEAD `0801823`, sincronizada con `origin`.
 - Se preservaron y publicaron en `Modelos-3D` `revisarEdificios.txt`,
   `Plaza/SM_Tree_PlazaCentral_A.blend` y `Plaza/SM_Tree_PlazaCentral_A.py`.
 - Para continuar desde otra computadora, clonar los tres repositorios y comprobar
@@ -28,7 +35,7 @@
 - Autoría operativa declarada por el propietario: base inicial y línea de modelado
   3D trabajadas con Claude; rama del Player, QA, compilación reciente e integración
   parcial de Input trabajadas con Codex. Git registra los commits como
-  `unknown <jefferson.amador@ucr.ac.cr>`, por lo que esta separación se apoya en la
+  `Jefferson <jeffandres34@gmail.com>`, por lo que esta separación se apoya en la
   confirmación del propietario y en los documentos de trazabilidad, no en el campo
   Author de Git.
 - Estado: el C++ vigente, incluido salto y persistencia, ya recibió compilación
@@ -48,7 +55,7 @@
   HWiNFO permaneció activo; durante la sesión se observó CPU (Tctl/Tdie) a
   49.2 °C y un máximo acumulado de 80.6 °C.
 - Publicación remota de la rama del Player: `origin/feature/v0.1-player-cameras`
-  contiene `336aa91`. Los commits locales posteriores todavía no están
+  contiene `8dc654d`. Los commits locales posteriores todavía no están
   publicados; no se hizo un nuevo push, merge, rebase ni tag.
 
 Este documento consolida lo realizado con Claude y Codex para facilitar una
@@ -63,50 +70,50 @@ obligaciones de atribución.
 
 - Repositorio de código: Proyecto-Memory.
 - Rama obligatoria: feature/v0.1-player-cameras.
-- HEAD al comenzar la sesión de geometría: `90ef65f`.
-- HEAD probado durante la primera sesión PIE: `5e1993f`.
+- HEAD al comenzar la sesión de geometría: `e2dba30`.
+- HEAD probado durante la primera sesión PIE: `3522b4c`.
 - Commits relevantes de v0.1.0:
-  - f8dfb21 — personaje, movimiento y cámaras.
-  - e8095b4 — agachado híbrido.
-  - 5eccd8e — limpieza de sprint/crouch al perder posesión.
-  - 947681f — guía reproducible de integración en Unreal Editor.
-  - d82ea86 — punto de reanudación y restricciones de la laptop.
-  - efc931c — matriz de evidencia QA del Player.
-  - 9132738 — verificador QA de solo lectura para preflight y postflight.
-  - 73de57b — endurecimiento de Git/LFS, assets, matriz QA y Output Log.
-  - a7236e0 — handoff actualizado con la matriz y el verificador QA.
-  - 20e8fd2 — salto seguro, cámara inmediata y persistencia de perspectiva.
-  - 59ed2cf — decisiones aprobadas, guía de 27 pasos y matriz de 84 pruebas.
-  - e2fbad7 — verificador sincronizado con IA_Jump y las configuraciones aprobadas.
-  - a97762a — handoff de salto, persistencia y estado pendiente anterior a Editor.
-  - 8e0aaba — documentación de la sesión inicial de Input.
-  - d569e31 — 16 mappings de `IMC_Player` configurados y verificados.
-  - 81fa688 — `BP_PlayerController` configurado, auditado y guardado.
-  - 4efac4c — postflight y documentación final de `BP_PlayerController`.
-  - 46b4f25 — `BP_PlayerCharacter` creado, auditado y documentado.
-  - d96e173 — postflight y documentación final de `BP_PlayerCharacter`.
-  - 6707913 — `BP_GameMode_DeveloperTesting` creado, auditado y documentado.
-  - 1629eac — postflight y documentación final de
+  - 7675842 — personaje, movimiento y cámaras.
+  - 672dd88 — agachado híbrido.
+  - 26a14a4 — limpieza de sprint/crouch al perder posesión.
+  - f9cd72a — guía reproducible de integración en Unreal Editor.
+  - ce243cd — punto de reanudación y restricciones de la laptop.
+  - 7b2e1a0 — matriz de evidencia QA del Player.
+  - ce4e394 — verificador QA de solo lectura para preflight y postflight.
+  - e974a01 — endurecimiento de Git/LFS, assets, matriz QA y Output Log.
+  - 0727c65 — handoff actualizado con la matriz y el verificador QA.
+  - fa845b9 — salto seguro, cámara inmediata y persistencia de perspectiva.
+  - b23eac6 — decisiones aprobadas, guía de 27 pasos y matriz de 84 pruebas.
+  - e3f722f — verificador sincronizado con IA_Jump y las configuraciones aprobadas.
+  - 8c0d9ea — handoff de salto, persistencia y estado pendiente anterior a Editor.
+  - 4c1027d — documentación de la sesión inicial de Input.
+  - f0f14b7 — 16 mappings de `IMC_Player` configurados y verificados.
+  - 980656f — `BP_PlayerController` configurado, auditado y guardado.
+  - dcd1952 — postflight y documentación final de `BP_PlayerController`.
+  - dc8c135 — `BP_PlayerCharacter` creado, auditado y documentado.
+  - b133b49 — postflight y documentación final de `BP_PlayerCharacter`.
+  - 4141286 — `BP_GameMode_DeveloperTesting` creado, auditado y documentado.
+  - 7deb87c — postflight y documentación final de
     `BP_GameMode_DeveloperTesting`.
-  - d4d6732 — configuración base de `L_Developer_Testing`, evidencia parcial y
+  - cf474c9 — configuración base de `L_Developer_Testing`, evidencia parcial y
     documentación.
-  - 1c42a63 — postflight y documentación final de la configuración base del
+  - 22bbfe3 — postflight y documentación final de la configuración base del
     mapa.
-  - 90ef65f — layout compacto exacto documentado y auditado.
-  - 83644f5 — geometría compacta creada, auditada y documentada.
-  - 5e1993f — postflight y documentación final de la geometría.
-  - 8def4bb — evidencia y documentación de la primera prueba PIE.
-  - c2a61c3 — postflight y documentación final de la primera prueba PIE.
-  - 9e46365 — evidencia y documentación del movimiento cardinal W/A/S/D.
-  - 352f629 — postflight y documentación final del movimiento cardinal.
-  - 39352d1 — evidencia y documentación del movimiento diagonal.
-- Checklist oficial actualizado en Proyecto-Memoria-docs, commit 6a270af.
+  - e2dba30 — layout compacto exacto documentado y auditado.
+  - 90ce99c — geometría compacta creada, auditada y documentada.
+  - 3522b4c — postflight y documentación final de la geometría.
+  - af4aaf1 — evidencia y documentación de la primera prueba PIE.
+  - ea8f4c1 — postflight y documentación final de la primera prueba PIE.
+  - 96e7269 — evidencia y documentación del movimiento cardinal W/A/S/D.
+  - 87769d6 — postflight y documentación final del movimiento cardinal.
+  - 2c7bfab — evidencia y documentación del movimiento diagonal.
+- Checklist oficial actualizado en Proyecto-Memoria-docs, commit 9cabc8e.
 - El propietario autorizó el 2026-07-20 crear el commit de transferencia y hacer
   push de los tres repositorios. La rama `feature/v0.1-player-cameras` se publica
   en `origin`; no se hizo merge, rebase ni tag.
-- Proyecto-Memoria-docs queda en `main`, HEAD 7c44472, sincronizado con
-  `origin/main` después de publicar 6a270af, 005f910 y 7c44472.
-- Modelos-3D queda en `main`, HEAD a1e3952, sincronizado con `origin/main` después
+- Proyecto-Memoria-docs queda en `main`, HEAD ab8bf21, sincronizado con
+  `origin/main` después de publicar 9cabc8e, c43a7fc y ab8bf21.
+- Modelos-3D queda en `main`, HEAD 7706484, sincronizado con `origin/main` después
   de publicar el blockout del aula.
 - Modelos-3D contiene dos archivos sin seguimiento del propietario que deben
   preservarse: Plaza/SM_Tree_PlazaCentral_A.blend y
@@ -189,7 +196,7 @@ La implementación C++ y sus documentos se realizaron únicamente en
 Proyecto-Memory. El 2026-07-13 el propietario autorizó expresamente actualizar el
 checklist compartido; se modificó solo
 Produccion/Checklist_Versiones_CPP_Blueprints_Actualizado.txt en
-Proyecto-Memoria-docs y se creó el commit local 6a270af. Modelos-3D no se modificó.
+Proyecto-Memoria-docs y se creó el commit local 9cabc8e. Modelos-3D no se modificó.
 
 El trabajo siguió este orden solicitado:
 
@@ -212,20 +219,20 @@ Claude, Codex o al propietario.
 ### Base de Proyecto-Memory anterior a la rama de Codex
 
 Según la confirmación del propietario, la base anterior se trabajó con Claude. El
-rango termina en `45dcfcb`, padre directo de `f8dfb21`, primer commit documentado
+rango termina en `fe3cfc2`, padre directo de `7675842`, primer commit documentado
 de Codex en la rama del Player.
 
 | Commit | Trabajo registrado |
 |---|---|
-| 579001e | Importación inicial de documentos, juego, checklist, historia y recomendaciones. |
-| 9c253c2 | Estructura base del repositorio, `.gitattributes` con LFS, `.gitignore`, README y `.gitkeep`. |
-| 1242222 | Aclaración de que Config, Source y el `.uproject` deben rastrearse. |
-| 45dd085 | Scaffold UE 5.8/C++: proyecto, Targets, módulo, configuraciones y `APMTestActor`. |
-| 2c49e3e | Actualización del checklist v0.0.1 que entonces vivía dentro del repo. |
-| 76b89bf | Retiro de la copia de Docs al migrarla a Proyecto-Memoria-docs. |
-| 26a14e7 | Primera compilación exitosa y creación de `L_Developer_Testing.umap`. |
-| 9a4fbb6 | Creación de `BP_TestActor.uasset` y comprobación de herencia C++ a Blueprint. |
-| 45dcfcb | Corrección del README para apuntar al repositorio hermano de documentación. |
+| e69d0a7 | Importación inicial de documentos, juego, checklist, historia y recomendaciones. |
+| 7ae6bc5 | Estructura base del repositorio, `.gitattributes` con LFS, `.gitignore`, README y `.gitkeep`. |
+| 08ca1f7 | Aclaración de que Config, Source y el `.uproject` deben rastrearse. |
+| 9e6e610 | Scaffold UE 5.8/C++: proyecto, Targets, módulo, configuraciones y `APMTestActor`. |
+| 2c1a60b | Actualización del checklist v0.0.1 que entonces vivía dentro del repo. |
+| fae1615 | Retiro de la copia de Docs al migrarla a Proyecto-Memoria-docs. |
+| 5916343 | Primera compilación exitosa y creación de `L_Developer_Testing.umap`. |
+| c5cdf9a | Creación de `BP_TestActor.uasset` y comprobación de herencia C++ a Blueprint. |
+| fe3cfc2 | Corrección del README para apuntar al repositorio hermano de documentación. |
 
 ### Línea de modelado 3D de Claude
 
@@ -245,48 +252,48 @@ licencia ni aptitud para publicación.
   `Proyecto-Memoria-docs/Modelos3D/Trazabilidad_Modelos_3D_IA.txt`.
 - Fuente de estado vigente:
   `Proyecto-Memoria-docs/Modelos3D/Registro_Maestro_Activos_Proyecto_Memoria.txt`.
-- Infraestructura del repositorio de modelos: `a5980cd` creó el repositorio y
-  `3f18671` agregó el README hacia Proyecto-Memoria-docs. Junto con los commits de
-  la tabla y `23954c7`, esto cubre los 40 commits actuales de Modelos-3D.
+- Infraestructura del repositorio de modelos: `50a121a` creó el repositorio y
+  `0db0ee8` agregó el README hacia Proyecto-Memoria-docs. Junto con los commits de
+  la tabla y `d8e7e77`, esto cubre los 40 commits actuales de Modelos-3D.
 
 Inventario completo generado y documentado:
 
 | ID | Archivo base dentro de Modelos-3D | Estado | Commit(s) |
 |---|---|---|---|
-| FUR-LIB-007 | Biblioteca/SM_Bookshelf_Library_A.blend | Listo en Blender | 0bab614 |
-| PRP-LIB-006 | Biblioteca/SM_BookRow_Library_A.blend | Listo en Blender | 5d215b3 |
-| FUR-LIB-008 | Biblioteca/SM_Bookshelf_Door_A.blend | Listo en Blender | 22fcaeb |
-| ARC-LIB-002 | Biblioteca/SM_Hatch_Library_A.blend | Listo en Blender | 00016a6 |
-| PRP-LIB-007 | Biblioteca/SM_HangingBulb_Library_A.blend | Listo en Blender | 8a8b2f3 |
-| FUR-LIB-009 | Biblioteca/SM_MetalShelf_LibraryBasement_A.blend | Listo en Blender | 2a74c69 |
-| DOC-LIB-001 | Biblioteca/SM_Manuscript_ForbiddenHistories_Library.blend | Listo en Blender | 3508618 |
-| ARC-LIB-003 | Biblioteca/SM_Door_LibraryBasement_A.blend | Listo en Blender | ee9232a |
-| FUR-LIB-001 | Biblioteca/SM_Desk_LibraryLobby_A.blend | Listo en Blender | efc807f |
-| FUR-LIB-002 | Biblioteca/SM_Bench_LibraryLobby_A.blend | Listo en Blender | c14c700 |
-| PRP-LIB-001 | Biblioteca/SM_DirectorySign_Library_A.blend | Listo en Blender | d5d8713 |
-| ARC-LIB-001 | Biblioteca/SM_Door_LibraryMain_A.blend | Listo en Blender | d5d93f4 |
-| FUR-LIB-003 | Biblioteca/SM_Desk_LibraryGuard_A.blend | Listo en Blender | 3c09ee9 |
-| PRP-LIB-002 | Biblioteca/SM_Phone_LibraryReception_A.blend | Listo en Blender | b35f463 |
-| PRP-LIB-003 | Biblioteca/SM_LogBook_LibraryReception_A.blend | Listo en Blender | b619bf0 |
-| FUR-LIB-005 | Biblioteca/SM_Desk_LibrarySurveillance_A.blend | Listo en Blender | 98f020f |
-| PRP-LIB-004 | Biblioteca/SM_MonitorSet_LibrarySurveillance_A.blend | Listo en Blender | 6ff0e00 |
-| PRP-LIB-005 | Biblioteca/SM_Console_LibrarySurveillance_A.blend | Listo en Blender | 697801d |
-| ARC-LIB-004 | Biblioteca/SM_Door_LibraryService_A.blend | Listo en Blender | 06eac60 |
-| PRP-LIB-008 | Biblioteca/SM_ExitSign_Library_A.blend | Listo en Blender | fcadb6e |
-| ARC-LIB-005 | Biblioteca/SM_VestibuloBlockout_Library_A.blend + .py | Listo en Blender | 717d311, bf88451 |
-| ARC-LIB-006 | Biblioteca/SM_RecepcionBlockout_Library_A.blend + .py | Listo en Blender | 973060d |
-| ARC-LIB-007 | Biblioteca/SM_VigilanciaBlockout_Library_A.blend + .py | Listo en Blender | 7dae03a, def2789 |
-| ARC-LIB-008 | Biblioteca/SM_ColeccionRestringidaBlockout_Library_A.blend + .py | Listo en Blender | def2789 |
-| ARC-LIB-009 | Biblioteca/SM_Sotano1Blockout_Library_A.blend + .py | Listo en Blender | 3181829 |
-| ARC-EXT-001 | Plaza/SM_PlazaFloorBlockout_A.blend + .py | Listo en Blender | dca3df8 |
-| ARC-EXT-002 | Plaza/SM_Fountain_PlazaCentral_A.blend + .py | Provisional | c124c80, 9a88a45 |
-| FUR-EXT-001 | Plaza/SM_Bench_PlazaCentral_A.blend + .py | Listo en Blender | 87b2169 |
-| PRP-EXT-001 | Plaza/SM_Lamppost_PlazaCentral_A.blend + .py | Listo en Blender | d8b8944 |
-| ARC-GEN-002 | Generales/SM_VestibuloBlockout_Generales_A.blend + .py | Listo en Blender | 542699e |
-| ARC-GEN-003 | Generales/SM_SodaBlockout_Generales_A.blend + .py | Listo en Blender | ca991a7 |
-| ARC-GEN-004 | Generales/SM_Stairs_Generales_A.blend + .py | Provisional | cecb76d |
-| FUR-GEN-001 | Generales/SM_DiningSet_Soda_A.blend + .py | Listo en Blender | fc5c973 |
-| ARC-GEN-005 | Generales/SM_AulaBlockout_Generales_A.blend + .py | Listo en Blender | a1e3952 |
+| FUR-LIB-007 | Biblioteca/SM_Bookshelf_Library_A.blend | Listo en Blender | d8a2817 |
+| PRP-LIB-006 | Biblioteca/SM_BookRow_Library_A.blend | Listo en Blender | c8978cd |
+| FUR-LIB-008 | Biblioteca/SM_Bookshelf_Door_A.blend | Listo en Blender | a1fef3d |
+| ARC-LIB-002 | Biblioteca/SM_Hatch_Library_A.blend | Listo en Blender | a561ad9 |
+| PRP-LIB-007 | Biblioteca/SM_HangingBulb_Library_A.blend | Listo en Blender | 9e247f2 |
+| FUR-LIB-009 | Biblioteca/SM_MetalShelf_LibraryBasement_A.blend | Listo en Blender | c8329bb |
+| DOC-LIB-001 | Biblioteca/SM_Manuscript_ForbiddenHistories_Library.blend | Listo en Blender | 7200c22 |
+| ARC-LIB-003 | Biblioteca/SM_Door_LibraryBasement_A.blend | Listo en Blender | eb3f1cb |
+| FUR-LIB-001 | Biblioteca/SM_Desk_LibraryLobby_A.blend | Listo en Blender | 3125dd6 |
+| FUR-LIB-002 | Biblioteca/SM_Bench_LibraryLobby_A.blend | Listo en Blender | c8becaa |
+| PRP-LIB-001 | Biblioteca/SM_DirectorySign_Library_A.blend | Listo en Blender | bfc4d0e |
+| ARC-LIB-001 | Biblioteca/SM_Door_LibraryMain_A.blend | Listo en Blender | a3ef827 |
+| FUR-LIB-003 | Biblioteca/SM_Desk_LibraryGuard_A.blend | Listo en Blender | fd4a3e9 |
+| PRP-LIB-002 | Biblioteca/SM_Phone_LibraryReception_A.blend | Listo en Blender | 2adeadd |
+| PRP-LIB-003 | Biblioteca/SM_LogBook_LibraryReception_A.blend | Listo en Blender | eb40216 |
+| FUR-LIB-005 | Biblioteca/SM_Desk_LibrarySurveillance_A.blend | Listo en Blender | b6018bc |
+| PRP-LIB-004 | Biblioteca/SM_MonitorSet_LibrarySurveillance_A.blend | Listo en Blender | 74758a8 |
+| PRP-LIB-005 | Biblioteca/SM_Console_LibrarySurveillance_A.blend | Listo en Blender | aedf614 |
+| ARC-LIB-004 | Biblioteca/SM_Door_LibraryService_A.blend | Listo en Blender | eac24db |
+| PRP-LIB-008 | Biblioteca/SM_ExitSign_Library_A.blend | Listo en Blender | 389226e |
+| ARC-LIB-005 | Biblioteca/SM_VestibuloBlockout_Library_A.blend + .py | Listo en Blender | c0d9b63, 23afc73 |
+| ARC-LIB-006 | Biblioteca/SM_RecepcionBlockout_Library_A.blend + .py | Listo en Blender | 10c99a0 |
+| ARC-LIB-007 | Biblioteca/SM_VigilanciaBlockout_Library_A.blend + .py | Listo en Blender | 49aae3a, 1bf05a0 |
+| ARC-LIB-008 | Biblioteca/SM_ColeccionRestringidaBlockout_Library_A.blend + .py | Listo en Blender | 1bf05a0 |
+| ARC-LIB-009 | Biblioteca/SM_Sotano1Blockout_Library_A.blend + .py | Listo en Blender | 64f441e |
+| ARC-EXT-001 | Plaza/SM_PlazaFloorBlockout_A.blend + .py | Listo en Blender | 2deb854 |
+| ARC-EXT-002 | Plaza/SM_Fountain_PlazaCentral_A.blend + .py | Provisional | 750a17b, 733bded |
+| FUR-EXT-001 | Plaza/SM_Bench_PlazaCentral_A.blend + .py | Listo en Blender | 6b43a9d |
+| PRP-EXT-001 | Plaza/SM_Lamppost_PlazaCentral_A.blend + .py | Listo en Blender | 985bf31 |
+| ARC-GEN-002 | Generales/SM_VestibuloBlockout_Generales_A.blend + .py | Listo en Blender | 202f890 |
+| ARC-GEN-003 | Generales/SM_SodaBlockout_Generales_A.blend + .py | Listo en Blender | 1fc5736 |
+| ARC-GEN-004 | Generales/SM_Stairs_Generales_A.blend + .py | Provisional | aadab52 |
+| FUR-GEN-001 | Generales/SM_DiningSet_Soda_A.blend + .py | Listo en Blender | 6f13e00 |
+| ARC-GEN-005 | Generales/SM_AulaBlockout_Generales_A.blend + .py | Listo en Blender | 7706484 |
 
 Dimensiones y relaciones arquitectónicas principales registradas por Claude:
 
@@ -319,20 +326,20 @@ Decisiones, descartes y límites que deben preservarse:
   sin confirmación expresa.
 - Siguen planeados `FUR-GEN-002`, `PRP-GEN-001`, `FUR-GEN-004`, `PRP-GEN-002` y
   `VFX-LIB-001`.
-- El commit de limpieza `23954c7` retiró activos descartados por decisión del
+- El commit de limpieza `d8e7e77` retiró activos descartados por decisión del
   propietario.
 
 Documentación local asociada a la última sesión de Claude:
 
-- `005f910`: registra `ARC-GEN-005`, el aula 8 x 10 m con puerta de 1,20 m.
-- `7c44472`: registra los 13 intentos fallidos de `FUR-GEN-003` y la decisión de
+- `c43a7fc`: registra `ARC-GEN-005`, el aula 8 x 10 m con puerta de 1,20 m.
+- `ab8bf21`: registra los 13 intentos fallidos de `FUR-GEN-003` y la decisión de
   modelarlo manualmente.
-- `6a270af`, aunque está entre los tres commits locales de docs, corresponde a la
+- `9cabc8e`, aunque está entre los tres commits locales de docs, corresponde a la
   actualización autorizada del Player realizada por Codex, no a modelado Claude.
 
 ## Archivos creados por Codex
 
-Antes del commit de transferencia, el rango `45dcfcb..a97762a` contenía 13 commits
+Antes del commit de transferencia, el rango `fe3cfc2..8c0d9ea` contenía 13 commits
 documentados de Codex, 16 archivos afectados, 4008 inserciones y 5 eliminaciones.
 La entrega del 2026-07-20 agrega un commit adicional para el handoff y los assets.
 
@@ -395,7 +402,7 @@ crearon `BP_PlayerController`, `BP_PlayerCharacter` y
 `L_Developer_Testing`: GameMode Override y un Player Start, sin añadir lógica de
 Level Blueprint. El 2026-07-27 se creó y validó únicamente su geometría compacta.
 No se tocaron los repositorios excluidos. La única edición
-autorizada de Codex fuera de Proyecto-Memory continúa siendo `6a270af` del
+autorizada de Codex fuera de Proyecto-Memory continúa siendo `9cabc8e` del
 2026-07-13.
 
 ### Guía operativa del Editor
@@ -514,7 +521,7 @@ Resultado de la sesión posterior del 2026-07-22 para `BP_PlayerController`:
 
 Resultado de la sesión posterior del 2026-07-22 para `BP_PlayerCharacter`:
 
-- preflight obtuvo 19/19 PASS sobre `4efac4c`; Unreal abrió con los plugins
+- preflight obtuvo 19/19 PASS sobre `dcd1952`; Unreal abrió con los plugins
   `ModelContextProtocol` y `EditorToolset` habilitados temporalmente, Map Check
   informó 0 errores y 0 advertencias y se registraron 19 toolsets;
 - después de abrir, Unreal consumía aproximadamente 2,14 GB y quedaban
@@ -536,15 +543,15 @@ Resultado de la sesión posterior del 2026-07-22 para `BP_PlayerCharacter`:
 - el archivo resultante mide 27020 bytes y tiene SHA-256
   `59555B01BB8D82222207D58D57A444227348D31D98EB2FAED6A8868D2BBA6838`;
 - el asset y sus cuatro documentos locales se guardaron en el commit local
-  `46b4f25`;
+  `dc8c135`;
 - Unreal cerró normalmente y el log terminó en `LogExit: Exiting`; no se ejecutó
   PIE, Hot Reload ni compilación C++;
-- postflight sobre `46b4f25`, con worktree limpio, obtuvo 22/24 PASS. Los dos FAIL
+- postflight sobre `dc8c135`, con worktree limpio, obtuvo 22/24 PASS. Los dos FAIL
   esperados fueron el GameMode ausente y 72 resultados QA todavía `NOT RUN`.
 
 Resultado de la sesión del 2026-07-26 para `BP_GameMode_DeveloperTesting`:
 
-- preflight obtuvo 19/19 PASS sobre `d96e173`; HWiNFO estaba activo, Blender
+- preflight obtuvo 19/19 PASS sobre `b133b49`; HWiNFO estaba activo, Blender
   cerrado, el cargador y la base conectados, con 41 °C actuales / 46 °C máximos;
 - había aproximadamente 5,56 GB de RAM libre antes de abrir, 1,52 GB después del
   arranque y 5,9 GB tras cerrar; Unreal usó aproximadamente 1,9 GB al inicio y
@@ -563,15 +570,15 @@ Resultado de la sesión del 2026-07-26 para `BP_GameMode_DeveloperTesting`:
 - el archivo resultante mide 22306 bytes y tiene SHA-256
   `A50BD28E0873FF1A7D4CCA60F597ECFEAC667215014100B0E74C8FEC3E1BB7DC`;
 - el asset y sus cuatro documentos locales se guardaron en el commit local
-  `6707913`;
+  `4141286`;
 - Unreal cerró normalmente y el log terminó en `LogExit: Exiting`; no se tocó el
   mapa, no se ejecutó PIE, Hot Reload ni compilación C++;
-- postflight sobre `6707913`, con worktree limpio, obtuvo 23/24 PASS. El único
+- postflight sobre `4141286`, con worktree limpio, obtuvo 23/24 PASS. El único
   FAIL esperado son 70 resultados QA todavía `NOT RUN`.
 
 Resultado de la sesión del 2026-07-26 para `L_Developer_Testing`:
 
-- preflight obtuvo 19/19 PASS sobre `1629eac`; la base e HWiNFO estaban activos
+- preflight obtuvo 19/19 PASS sobre `7deb87c`; la base e HWiNFO estaban activos
   y se reportaron 37 °C actuales / 78 °C máximos durante la sesión;
 - Unreal abrió sin recompilar y se cargó exactamente
   `/Game/Maps/L_Developer_Testing`;
@@ -589,19 +596,19 @@ Resultado de la sesión del 2026-07-26 para `L_Developer_Testing`:
 - el archivo resultante mide 11648 bytes y tiene SHA-256
   `08FECC04BD9B391F8C9CEB44CDBB784A95B3994703143C0B4225CF2BB2F822FD`;
 - el mapa y sus cuatro documentos locales se guardaron en el commit
-  `d4d6732`;
+  `cf474c9`;
 - Unreal cerró normalmente y el log terminó en `LogExit: Exiting`; no se creó
   geometría, no se ejecutó PIE, Hot Reload ni compilación C++;
 - `LVL-01` continúa `NOT RUN`: después de crear el suelo debe repetirse la
   comprobación de `BADsize` y despeje usando la cápsula real 42/96. Si el suelo
   queda centrado en `Z=-10`, su superficie superior será `Z=0` y el Player Start
   provisional en `Z=100` dejará 4 cm bajo la cápsula real;
-- postflight sobre `d4d6732`, con worktree limpio, obtuvo 23/24 PASS. El único
+- postflight sobre `cf474c9`, con worktree limpio, obtuvo 23/24 PASS. El único
   FAIL esperado son las 70 filas QA todavía `NOT RUN`.
 
 Resultado de la sesión del 2026-07-27 para la geometría:
 
-- preflight obtuvo 19/19 PASS sobre `90ef65f`; HWiNFO estaba activo y se
+- preflight obtuvo 19/19 PASS sobre `e2dba30`; HWiNFO estaba activo y se
   reportaron inicialmente 60 °C actuales / 67 °C máximos;
 - se abrió únicamente `/Game/Maps/L_Developer_Testing`; no había geometría ni
   actores de trabajo ajeno y se conservó un solo Player Start;
@@ -625,13 +632,13 @@ Resultado de la sesión del 2026-07-27 para la geometría:
 - Unreal cerró normalmente y el log terminó en `LogExit: Exiting`; no se ejecutó
   PIE, AssetCheck explícito, Hot Reload ni compilación C++. Los guardados
   iniciaron validación automática sin producir un resultado aprobatorio.
-- el mapa y sus tres documentos locales quedaron en `83644f5`; postflight sobre
+- el mapa y sus tres documentos locales quedaron en `90ce99c`; postflight sobre
   ese commit obtuvo 24/25 PASS con worktree limpio. El único FAIL eran los 61 IDs
   QA que en ese momento continuaban `NOT RUN`.
 
 Resultado de la primera sesión PIE del 2026-07-27:
 
-- preflight obtuvo 19/19 PASS sobre `5e1993f`; la rama estaba 13 commits delante
+- preflight obtuvo 19/19 PASS sobre `3522b4c`; la rama estaba 13 commits delante
   de origin y el worktree estaba limpio. La base de enfriamiento y HWiNFO estaban
   activos; se informaron 36 °C actuales y 68 °C máximos antes de continuar;
 - se cargó `/Game/Maps/L_Developer_Testing` y se realizaron dos arranques PIE
@@ -663,13 +670,13 @@ Resultado de la primera sesión PIE del 2026-07-27:
   PASS mediante `EV-PIE-START-01`; la matriz pasó a 25 PASS y 59 `NOT RUN`.
   Movimiento completo, look, sprint, crouch, salto, cámaras, espacios, mando,
   respawn, persistencia entre ejecuciones y rendimiento siguen sin probar.
-- después del commit local `8def4bb`, postflight obtuvo 24/25 PASS con worktree
+- después del commit local `af4aaf1`, postflight obtuvo 24/25 PASS con worktree
   limpio, assets LFS hidratados, Unreal cerrado y la copia preservada del log
   reconocida. El único FAIL esperado son los 59 IDs QA todavía `NOT RUN`.
 
 Resultado de la sesión de movimiento cardinal del 2026-07-27:
 
-- preflight obtuvo 19/19 PASS sobre `c2a61c3`, con worktree limpio, base de
+- preflight obtuvo 19/19 PASS sobre `ea8f4c1`, con worktree limpio, base de
   enfriamiento y HWiNFO activos;
 - en PIE normal sobre `/Game/Maps/L_Developer_Testing` se activó
   `showdebug enhancedinput`. Las capturas válidas mostraron W `(0,+1)`,
@@ -692,13 +699,13 @@ Resultado de la sesión de movimiento cardinal del 2026-07-27:
   `4D5DB3E6A42AE27237F05E9723EBBE5201B2FBE38536292AA4B2818F489106D4`;
 - `PLR-MOV-001` quedó en PASS mediante `EV-MOV-WASD-01`. La matriz pasó a 26 PASS
   y 58 `NOT RUN`; la siguiente prueba es `PLR-MOV-002`.
-- después del commit local `9e46365`, postflight obtuvo 24/25 PASS con worktree
+- después del commit local `96e7269`, postflight obtuvo 24/25 PASS con worktree
   limpio, Unreal cerrado, estructura de 84 IDs válida y Output Log reconocido.
   El único FAIL esperado son los 58 IDs QA todavía `NOT RUN`.
 
 Resultado de la sesión de movimiento diagonal del 2026-07-27:
 
-- preflight obtuvo 19/19 PASS sobre `352f629`, con worktree limpio, base de
+- preflight obtuvo 19/19 PASS sobre `87769d6`, con worktree limpio, base de
   enfriamiento y HWiNFO activos;
 - cada combinación válida inició en un `startTransform` PIE temporal
   `(500,0,100)`, yaw 0°, dentro de una zona abierta del mismo mapa. No se guardó
@@ -722,7 +729,7 @@ Resultado de la sesión de movimiento diagonal del 2026-07-27:
   `16D19EB3BCB8393D8E4893EA9A9AA90398F87CB0577AE17D68988483B5338324`;
 - `PLR-MOV-002` quedó en PASS mediante `EV-MOV-DIAG-01`. La matriz pasó a 27 PASS
   y 57 `NOT RUN`; la siguiente prueba es `PLR-MOV-003`.
-- después del commit local `39352d1`, postflight obtuvo 24/25 PASS con worktree
+- después del commit local `2c7bfab`, postflight obtuvo 24/25 PASS con worktree
   limpio, Unreal cerrado, estructura de 84 IDs válida y Output Log reconocido.
   El único FAIL esperado son los 57 IDs QA todavía `NOT RUN`.
 
@@ -834,7 +841,7 @@ La sesión posterior de `BP_PlayerController` mantuvo Edge abierto por decisión
 propietario. Se observaron aproximadamente 5,7 GB de RAM libre antes de abrir,
 2,05 GB con Unreal abierto y 5,79 GB después del cierre. El preflight obtuvo 19/19
 PASS. Unreal consumía aproximadamente 1,69 GB al terminar la configuración y
-respondía normalmente. El cierre fue ordenado. Después del commit local `81fa688`,
+respondía normalmente. El cierre fue ordenado. Después del commit local `980656f`,
 el postflight obtuvo 22/24 PASS con worktree limpio: en ese momento faltaban los
 dos assets `BP_PlayerCharacter`/`BP_GameMode_DeveloperTesting` y 76 filas QA
 seguían sin ejecutarse. El Output Log no contiene diagnósticos propios prohibidos.
@@ -843,7 +850,7 @@ La sesión posterior de `BP_PlayerCharacter` también mantuvo Edge y Claude abie
 pero dejó Blender cerrado. Se observaron aproximadamente 1,14 GB de RAM física
 libre con Unreal abierto y unos 2,14 GB usados por el Editor. La base permaneció
 encendida y todas las llamadas MCP se ejecutaron en serie. Después del commit local
-`46b4f25`, el postflight obtuvo 22/24 PASS con worktree limpio: en ese momento
+`dc8c135`, el postflight obtuvo 22/24 PASS con worktree limpio: en ese momento
 faltaba `BP_GameMode_DeveloperTesting` como asset y 72 filas QA seguían sin
 ejecutarse.
 
@@ -869,8 +876,8 @@ Opciones seguras, con Unreal cerrado:
 
 En el equipo destino se debe instalar Git LFS antes de hidratar los binarios y
 usar el HEAD más reciente de `origin/feature/v0.1-player-cameras`. En el estado
-actual, origin termina en `336aa91` y todavía no contiene `8e0aaba`, `d569e31` ni
-`81fa688`; un `pull` por sí solo no transfiere aún esas partes.
+actual, origin termina en `8dc654d` y todavía no contiene `4c1027d`, `f0f14b7` ni
+`980656f`; un `pull` por sí solo no transfiere aún esas partes.
 `Blueprints/Player` existe localmente gracias al Controller.
 `Blueprints/Levels` debe recrearse si continúa vacío en una clonación.
 
@@ -1088,8 +1095,8 @@ Comando final:
       -Project=<ruta>/ProyectoMemoria.uproject
       -WaitMutex -NoHotReloadFromIDE -MaxParallelActions=1
 
-Resultado vigente: `Succeeded`. La compilación sí cubre `20e8fd2`,
-`UPMGameUserSettings`, IA_Jump, la restauración de cámara y el HEAD `a97762a`.
+Resultado vigente: `Succeeded`. La compilación sí cubre `fa845b9`,
+`UPMGameUserSettings`, IA_Jump, la restauración de cámara y el HEAD `8c0d9ea`.
 `UnrealEditor-ProyectoMemoria.dll` quedó con fecha 2026-07-16 22:17:04 local.
 
 Avisos externos observados:
@@ -1113,7 +1120,7 @@ Avisos externos observados:
   0 errores, 0 warnings y 0 Blueprints que no pudieron cargar.
 - BP_TestActor existente: compilación exitosa dentro del commandlet.
 - Inspección estática de macros UHT, firmas de Enhanced Input y API UE 5.8.
-- Revisión estática independiente del delta `20e8fd2`: firmas `SetPawn`,
+- Revisión estática independiente del delta `fa845b9`: firmas `SetPawn`,
   `SetToDefaults`, `ValidateSettings` y `UnCrouch` compatibles con UE 5.8; sin
   bloqueantes encontrados para el alcance single-player.
 - Matriz QA validada en UTF-8: 84 IDs únicos, tablas consistentes, cobertura de
@@ -1162,19 +1169,19 @@ Avisos externos observados:
   produjeron el vector esperado, quedaron alrededor de 300 cm/s sin la ventaja
   diagonal de aproximadamente 424 cm/s y se detuvieron al soltar;
   `PLR-MOV-002` pasó.
-- Postflight de la sesión diagonal sobre `39352d1`: 24/25 PASS, con worktree
+- Postflight de la sesión diagonal sobre `2c7bfab`: 24/25 PASS, con worktree
   limpio, Output Log preservado y Unreal cerrado. El único FAIL esperado son los
   57 IDs QA todavía `NOT RUN`.
-- Postflight de la sesión de movimiento sobre `9e46365`: 24/25 PASS, con
+- Postflight de la sesión de movimiento sobre `96e7269`: 24/25 PASS, con
   worktree limpio, Output Log preservado y Unreal cerrado. El único FAIL esperado
   son los 58 IDs QA todavía `NOT RUN`.
-- Postflight de la primera sesión PIE sobre `8def4bb`: 24/25 PASS, con worktree
+- Postflight de la primera sesión PIE sobre `af4aaf1`: 24/25 PASS, con worktree
   limpio, Output Log preservado y Unreal cerrado. El único FAIL esperado son los
   59 IDs QA todavía `NOT RUN`.
-- Postflight de la sesión de geometría sobre `83644f5`: 24/25 PASS, con worktree
+- Postflight de la sesión de geometría sobre `90ce99c`: 24/25 PASS, con worktree
   limpio, objetos LFS hidratados, Output Log válido y Unreal cerrado. El único
   FAIL eran los 61 IDs QA pendientes en ese momento.
-- Postflight de la sesión del mapa sobre `d4d6732`: 23/24 PASS, con worktree
+- Postflight de la sesión del mapa sobre `cf474c9`: 23/24 PASS, con worktree
   limpio, objetos LFS hidratados, Output Log válido y Unreal cerrado. El único
   FAIL son las mismas 70 filas QA pendientes.
 - Postflight de la sesión del GameMode: 23/24 PASS, sin procesos Unreal y Output
@@ -1193,7 +1200,7 @@ Avisos externos observados:
   futura LF a CRLF en documentos de texto modificados.
 - Auditoría de alcance: el C++ y sus documentos permanecen dentro de
   Proyecto-Memory. La única edición autorizada fuera fue el checklist del commit
-  6a270af. Los dos archivos de árbol sin seguimiento en Modelos-3D pertenecen al
+  9cabc8e. Los dos archivos de árbol sin seguimiento en Modelos-3D pertenecen al
   propietario y se preservaron sin modificación.
 
 Los artefactos de build y logs quedaron en carpetas ignoradas por Git:
@@ -1261,10 +1268,10 @@ comportamiento jugable continúa pendiente. Estado y orden restante:
 
 - Enhanced Input aparece aún como decisión pendiente en el control maestro, aunque
   la decisión local aprobada y la implementación ya lo adoptan.
-- El delta `20e8fd2` está compilado, pero no tiene pruebas funcionales PIE.
+- El delta `fa845b9` está compilado, pero no tiene pruebas funcionales PIE.
 - Las seis Input Actions están publicadas. `IMC_Player` tiene sus 16 mappings en
-  el commit local `d569e31`; `BP_PlayerController` forma parte de esta entrega.
-  Ambos avances posteriores a `336aa91` siguen pendientes de push mediante Git
+  el commit local `f0f14b7`; `BP_PlayerController` forma parte de esta entrega.
+  Ambos avances posteriores a `8dc654d` siguen pendientes de push mediante Git
   LFS.
 - La persistencia de perspectiva está implementada en C++, pero no verificada en
   respawn ni entre ejecuciones.
@@ -1299,14 +1306,14 @@ al propietario del proyecto.
 ## Actualización aplicada al checklist oficial
 
 El propietario autorizó la actualización el 2026-07-13. Se registró en
-Proyecto-Memoria-docs mediante el commit local 6a270af. Los avances siguientes
+Proyecto-Memoria-docs mediante el commit local 9cabc8e. Los avances siguientes
 quedaron como [~] y no como [X], porque todavía falta validación manual:
 
 Esta lista refleja únicamente lo registrado por ese commit. El trabajo posterior
 del Player del 2026-07-15 y 2026-07-16 no se aplicó a
 Proyecto-Memoria-docs porque no hubo una nueva autorización para editar sus
 secciones del Player. Claude sí actualizó por separado las secciones de modelos en
-005f910 y 7c44472.
+c43a7fc y ab8bf21.
 
 - Crear APMPlayerCharacter en C++.
 - Crear APMPlayerController en C++.
@@ -1353,7 +1360,7 @@ El propietario revisó con Codex los archivos en este orden:
 Cada archivo .h documenta responsabilidades, tipos y retornos; los .cpp explican
 las decisiones que no son evidentes solo por leer la instrucción de código.
 No es necesario repetir esta revisión de la base al reanudar, salvo que el
-propietario lo solicite o aparezca una duda concreta. El delta `20e8fd2` recibió
+propietario lo solicite o aparezca una duda concreta. El delta `fa845b9` recibió
 revisión técnica estática y compilación completa, pero PMGameUserSettings y el
 nuevo flujo de salto aún no han recibido una revisión pedagógica completa con el
 propietario.
@@ -1361,7 +1368,7 @@ propietario.
 ## Sesión más reciente: PLR-MOV-003 (2026-07-28)
 
 Se ejecutó PIE normal en `/Game/Maps/L_Developer_Testing` con la base de enfriamiento y HWiNFO activos. El propietario realizó un movimiento físico pequeño del mouse hacia arriba. `PlayerCameraManager_0` pasó de pitch/yaw `0/0` a pitch `-43.2250006°` y yaw `0°`; una lectura posterior a 1.2 s fue idéntica. Esto aprueba `PLR-MOV-003` mediante `EV-MOV-LOOK-01` y deja 28 PASS / 56 NOT RUN. El log final se preservó en `UnrealProject/Saved/QA/PlayerV0.1/LOOK-20260728/ProyectoMemoria.log` (304299 bytes, SHA-256 `B02C3D092FB4B995FBECF74FC99E21A85C14D031587D7A7C62D6673F12C7A5D4`). Unreal está cerrado y no se modificaron assets. La siguiente tarea es `PLR-CAM-001, cambio a tercera persona.
-Postflight posterior a `826208e` obtuvo 24/25 comprobaciones: 24 PASS y un FAIL esperado porque 56 filas QA continúan `NOT RUN`. El worktree quedó limpio, Unreal cerrado, el log de `LOOK-20260728` fue reconocido y no aparecieron diagnósticos prohibidos.
+Postflight posterior a `c4b8b3f` obtuvo 24/25 comprobaciones: 24 PASS y un FAIL esperado porque 56 filas QA continúan `NOT RUN`. El worktree quedó limpio, Unreal cerrado, el log de `LOOK-20260728` fue reconocido y no aparecieron diagnósticos prohibidos.
 Sesión `PLR-MOV-004` del 2026-07-28: `walkSpeed` y `maxWalkSpeed` fueron 300 cm/s; un avance recto pasó de X 500.00 a 742.56 cm sin deriva lateral y quedó en velocity 0 tras soltar. Evidencia `EV-MOV-SPEED-01`, log `SPEED-20260728` (318950 bytes, SHA-256 `B635BB87C91BBD90548E11E7664A948F84C554F483E2B48A2DE19757653692F0`). Matriz: 29 PASS / 55 NOT RUN. Siguiente tarea: `PLR-MOV-005`, sprint.
 Sesión `PLR-MOV-005` del 2026-07-28: W + Mayús avanzaron 512.98 cm en un intervalo manual cercano a 0.9 s, coherente con `sprintSpeed=550`; al soltar, `bIsSprinting=false`, `maxWalkSpeed=300` y velocity 0. Evidencia `EV-MOV-SPRINT-01`, log `SPRINT-20260728` (295964 bytes, SHA-256 `6A59B6D4411482E6106F8866F01EDF68E6ED27AC6F222403F8B5A3910AD0AD9C`). Matriz: 30 PASS / 54 NOT RUN. Siguiente: `PLR-CAM-001, cambio a tercera persona.
 Sesión `PLR-MOV-006` del 2026-07-28: con la cámara en yaw ~92.6°, W movió el Character principalmente en Y (+247.58 cm) y no en X, confirmando movimiento relativo a la vista; velocity quedó 0 al soltar. Evidencia `EV-MOV-RELATIVE-01`, log `RELATIVE-20260728` (295742 bytes, SHA-256 `59E114F8CF75D6C2C0846CDF63D3A31CA5DBCE6F0E61C089E92649F14A6C5E0D`). Matriz: 31 PASS / 53 NOT RUN. Siguiente: `PLR-CAM-001, cambio a tercera persona.
@@ -1369,7 +1376,7 @@ Sesión de crouch `PLR-CRO-001..003` del 2026-07-28: toque corto, segundo toque 
 Sesión `PLR-CRO-004` del 2026-07-28: desde agachado, mantener C ≥0.5 s y soltar devolvió la postura de pie, sin sprint residual. Evidencia `EV-CROUCH-HOLD-01`, log `CROUCH-HOLD-20260728` (294779 bytes, SHA-256 `24E31A034E9FAFA169E3AF09A4593A06FD8F5A9100DC7CE3EAF4572366CE1B72`). Matriz: 35 PASS / 49 NOT RUN. Siguiente: `PLR-CAM-001, cambio a tercera persona.
 `PLR-CRO-005` se intentó el 2026-07-28 retirando el foco mientras C estaba activa. Aunque el personaje terminó de pie, no apareció ningún evento `Canceled` en el log; queda `BLOCKED` mediante `EV-CROUCH-CANCELED-01` hasta instrumentación reproducible. Matriz: 35 PASS / 1 BLOCKED / 48 NOT RUN.
 Sesión `PLR-CRO-007` del 2026-07-28: sprint breve seguido de crouch canceló el sprint; runtime confirmó crouch activo, sprint falso, crouchSpeed 180, modo walking y velocity 0 en la repetición válida. Evidencia `EV-CROUCH-SPRINT-01`, log `CROUCH-SPRINT-20260728` (312107 bytes, SHA-256 `067BB888F9EF0D57DBE82515F1F98BD0AC277A9D82DD7C49053835897BA111BC`). Matriz: 36 PASS / 1 BLOCKED / 47 NOT RUN. Siguiente: `PLR-CRO-008`, túnel.
-Corrección de look vertical del 2026-07-29: `PMPlayerController::HandleLook` invertía el signo de Y para la convención física del mouse. Se corrigió para que mouse arriba mire arriba con `bInvertLookY=false`; la compilación fue exitosa y el propietario lo confirmó visualmente en PIE (pitch MCP `-13.65°`). Commit `a75aa00`. La iluminación del mapa está en `baad697`.
+Corrección de look vertical del 2026-07-29: `PMPlayerController::HandleLook` invertía el signo de Y para la convención física del mouse. Se corrigió para que mouse arriba mire arriba con `bInvertLookY=false`; la compilación fue exitosa y el propietario lo confirmó visualmente en PIE (pitch MCP `-13.65°`). Commit `0231ecc`. La iluminación del mapa está en `2bb433b`.
 Sesión `PLR-CRO-008` del 2026-07-29: con la iluminación ya visible, el propietario entró al túnel agachado; UnCrouch bajo techo conservó la postura, y al salir pudo levantarse. Evidencia `EV-CROUCH-TUNNEL-01`, log `TUNNEL-20260729` (295157 bytes, SHA-256 `57ADB9C2731F49AD6570E8DFA4DC1E9693A2EA2C9744CC8FF17A1730A2227DF0`). Matriz: 37 PASS / 1 BLOCKED / 46 NOT RUN. Siguiente: `PLR-CRO-009`, sprint desde agachado.
 Sesión `PLR-CRO-009` del 2026-07-29: estando agachado, W + Mayús no activó sprint; `bIsCrouched=true`, `bIsSprinting=false`, crouchSpeed 180. Evidencia `EV-CROUCH-NOSPRINT-01`, log `CROUCH-NOSPRINT-20260729` (294488 bytes, SHA-256 `0DA3F07143E1F84169B7FAB7D6D1785E9196D7ABAECB625AC2C2E358AD1A48C9`). Matriz: 40 PASS / 2 BLOCKED / 42 NOT RUN. Siguiente: `PLR-JMP-001`, salto.
 `PLR-JMP-001` se probó parcialmente el 2026-07-29: Espacio saltó y volvió a MOVE_Walking sin estado latente; A/X quedó sin probar por falta de mando físico, así que la fila es `BLOCKED`. Evidencia `EV-JUMP-KEYBOARD-01`, log `JUMP-20260729` (294588 bytes, SHA-256 `B50A832D7E3C980F3C582CF3E9553F2218FF712BAC0942470DB3BEFF242BA5D2`). Matriz: 40 PASS / 2 BLOCKED / 42 NOT RUN. Siguiente: `PLR-JMP-002`, salto desde crouch.
@@ -1437,7 +1444,7 @@ Infraestructura Enhanced Input (2026-07-29): se activÃ³ User Settings persiste
 Preflight consolidado (2026-07-29): las 19 comprobaciones pasaron con hardware confirmado y worktree limpio. Se cerraron PRE-01..07 y SET-01..03 con EV-PREFLIGHT-20260729; PRE-08 queda pendiente por requerir medicion automatizada de la frontera temporal de crouch. Matriz: 67 PASS / 1 BLOCKED / 16 NOT RUN.
 
 Sincronización de documentación de Modelos3D (2026-07-29): Claude terminó su
-sesión en `Proyecto-Memoria-docs` y publicó `main` hasta `0702dd6`. El registro
+sesión en `Proyecto-Memoria-docs` y publicó `main` hasta `8071d82`. El registro
 maestro incluye los lotes de exteriores/parqueos, soda, residencias y edificios
 trabajados durante la sesión. `Registros/Registro_Activos_Importados.txt` sigue
 vacío de forma intencional: esos activos todavía no se han importado a Unreal.
@@ -1505,13 +1512,13 @@ quedaron separadas para evitar activaciones accidentales.
 Se corrigió `APMPlayerCharacter::OnStartCrouch/OnEndCrouch` para compensar el
 desplazamiento de la cápsula y mantener los pies del mannequin sobre el suelo
 cuando el jugador se agacha. La compilación Development Editor de UE 5.8 fue
-exitosa en `4dcc24a`. Falta confirmar manualmente en PIE que la malla ya no
+exitosa en `8c98130`. Falta confirmar manualmente en PIE que la malla ya no
 atraviesa el suelo; Unreal se dejó cerrado por temperatura elevada.
 ### Paquete Win64 actualizado — 2026-08-03
 
 El primer intento de `BuildCookRun` reveló que `SetActorLabel` era exclusivo
 del Editor. Se protegieron esas etiquetas con `WITH_EDITOR` en
-`PMPlayerController.cpp` (`bfb718b`). Después se compiló y cocinó el objetivo
+`PMPlayerController.cpp` (`7e9cef3`). Después se compiló y cocinó el objetivo
 Win64 Development con ZenServer activo; `BuildCookRun` terminó con `BUILD
 SUCCESSFUL`. El paquete local en `Builds/PlayerV0.1/Windows` ya contiene el
 código actual. Falta únicamente el smoke test manual de esta nueva copia.
@@ -1550,7 +1557,7 @@ también muestra el objetivo inicial, el objetivo completado y un aviso cercano
 La pantalla de Configuración ahora incluye un control persistente de brillo
 (0.75–1.50), aplicado mediante `r.TonemapperGamma` y guardado en
 `PMGameUserSettings`. Compilación Development exitosa y ejecutables del paquete
-actualizados. Commits: `4716a38`, `f781a50`, `12230a1`. El preflight queda en
+actualizados. Commits: `4e0c4f6`, `2ad717d`, `d0adfb4`. El preflight queda en
 0 FAIL / 1 WARN (la única advertencia es la confirmación humana de hardware).
 
 ### Estabilidad de interacción y contador — 2026-08-03
@@ -1561,7 +1568,7 @@ destrucción después de recoger el fragmento o reiniciar la posesión. El HUD
 mantiene ahora un contador de fragmentos en una sola línea, sin acumular
 mensajes repetidos. La compilación Development volvió a terminar con éxito y
 el ejecutable raíz y el binario interno de `Builds/PlayerV0.1/Windows` fueron
-actualizados. Commit: `bbdb258` y `808db22`.
+actualizados. Commit: `c25fada` y `f9d3394`.
 
 ### Estado al reaparecer — 2026-08-03
 
@@ -1569,7 +1576,7 @@ El controlador conserva la rotación de juego y la postura agachada al perder
 la posesión del Pawn. Al recibir un Pawn nuevo reaplica ambos estados antes de
 aplicar la cámara preferida, de modo que una muerte o reinicio no fuerza la
 vista a cero ni deja órdenes de crouch pendientes. Compilación Development
-exitosa y paquete actualizado. Commit: `9848b14`.
+exitosa y paquete actualizado. Commit: `092bc98`.
 
 ### Apertura de puerta según el lado del jugador — 2026-08-03
 
@@ -1577,7 +1584,7 @@ La puerta calcula el lado de aproximación usando el vector lateral de la
 bisagra y selecciona automáticamente el sentido de apertura. Así no depende
 de un ángulo fijo que pueda cruzar la hoja con el personaje. Se agregó la
 inclusión del tipo de Character completo y la compilación Development terminó
-correctamente. El paquete Win64 fue actualizado. Commit: `07f3ef7`.
+correctamente. El paquete Win64 fue actualizado. Commit: `d2238e7`.
 
 ### BuildCookRun completo — 2026-08-03
 
@@ -1594,28 +1601,28 @@ detenido; no fue un error de código.
 El fragmento de memoria combina rotación y flotación con un pulso suave de su
 luz azul, para mantenerlo localizable sin aumentar la iluminación global. Se
 compiló y empaquetó nuevamente con `BuildCookRun`; la ejecución terminó en
-`BUILD SUCCESSFUL`. ZenServer y Unreal se cerraron después. Commit: `c816f81`.
+`BUILD SUCCESSFUL`. ZenServer y Unreal se cerraron después. Commit: `1e70eee`.
 
 ### Colisión del fragmento — 2026-08-03
 
 El mesh del fragmento usa ahora `QueryOnly`: conserva la detección para
 interactuar, pero el jugador puede atravesarlo sin que funcione como un
 obstáculo. Compilación Development exitosa y binarios del paquete actualizados.
-Commit: `8fb1276`.
+Commit: `2409e37`.
 
 ### Prompt neutral para mando — 2026-08-03
 
 El aviso de interacción dejó de usar el nombre exclusivo de PlayStation y
 ahora indica `E / boton frontal izquierdo`, válido para mandos Xbox, PlayStation
 o compatibles mediante XInput. Compilación exitosa y binarios del paquete
-actualizados. Commit: `fe833ea`.
+actualizados. Commit: `3d9fee5`.
 
 ### Menú de versión y restauración completa — 2026-08-03
 
 El menú principal identifica explícitamente `Versión jugable 0.1.0`. El botón
 `Restaurar valores` ahora restablece también el brillo, además de sensibilidad
 e inversión vertical. Compilación Development exitosa y binarios del paquete
-actualizados. Commit: `bd62e3f`.
+actualizados. Commit: `2dea540`.
 
 ### Smoke test del paquete cocinado — 2026-08-04
 
@@ -1633,7 +1640,7 @@ si el jugador intenta recogerlo antes recibe `Primero debes abrir la puerta`.
 El smoke del paquete actualizado verificó la secuencia correcta: puerta abierta
 y luego `fragment count=1`, en
 `UnrealProject/Saved/QA/PlayerV0.1/FLOW-AUTOFLOW-20260804-3.log`. Commit:
-`946ac7a`.
+`3c7e784`.
 
 La build completa posterior a la protección de cierre también terminó en
 `BUILD SUCCESSFUL`; el smoke del paquete final se conservó en
@@ -1645,11 +1652,11 @@ registrar `AUTO_FLOW fragment count=1`.
 Cerrar la puerta ahora se rechaza mientras el jugador permanece dentro de la
 zona de la hoja, evitando atraparlo o reactivar la colisión sobre su cápsula.
 Compilación Development exitosa y binario del paquete actualizado. Commit:
-`217eca2`.
+`e3f1360`.
 
 La puerta muestra ahora `Sal de la entrada para cerrar la puerta` cuando el
 intento se bloquea por seguridad. Compilación exitosa y binario actualizado.
-Commit: `f031751`.
+Commit: `bb41ec9`.
 
 La comprobación se repitió sobre el binario más reciente después de los
 últimos cambios de menú, prompt y colisión. La evidencia final es
@@ -1662,26 +1669,26 @@ registrar puerta abierta y `fragment count=1`.
 El aviso cercano ahora identifica la acción concreta: abrir/cerrar la puerta o
 recoger el fragmento, manteniendo el texto neutral para cualquier mando. La
 compilación fue exitosa y el ejecutable del paquete se actualizó. Commit:
-`f6111ab`.
+`4de5227`.
 
 ### Progreso visible en pausa — 2026-08-04
 
 El menú de pausa muestra ahora `Fragmentos encontrados: N`, manteniendo el
 estado de la partida visible sin abandonar el nivel. Compilación exitosa y
-binario actualizado. Commit: `2420a00`.
+binario actualizado. Commit: `d3c062e`.
 
 ### Recogida inmediata del fragmento — 2026-08-04
 
 Al recoger el fragmento se desactivan inmediatamente su colisión y visibilidad
 antes de destruirlo, evitando interacción o bloqueo residual durante el frame.
-Compilación exitosa y binario actualizado. Commit: `4edbb63`.
+Compilación exitosa y binario actualizado. Commit: `34e1be6`.
 
 ### Objetivo secuencial visible — 2026-08-04
 
 El objetivo inicial ahora indica abrir la puerta y encontrar el fragmento; al
 abrirla se actualiza a `encuentra el fragmento`. Esto refleja la progresión
 real sin depender de instrucciones externas. Compilación exitosa y binario
-actualizado. Commit: `a707054`.
+actualizado. Commit: `39e0c60`.
 
 ### Segundo fragmento y objetivo múltiple — 2026-08-04
 
@@ -1848,34 +1855,34 @@ Se creo `/Game/Maps/L_Campus_Natural` como mapa activo limpio, con Landscape nat
 La pasada de alineacion final se ejecuto con Unreal cerrado mediante arranque
 automatizado y confirmo 19 edificios colocados a una altura estable sobre el
 terreno natural. El cambio quedo registrado en el commit local
-`52f8873` (`level: place buildings at stable natural ground height`).
+`f94ecce` (`level: place buildings at stable natural ground height`).
 
 La pasada siguiente extendio la alineacion a caminos, plazas y marcadores de
 puentes/valle; Unreal confirmo 50 elementos ajustados y el resultado quedo en
-`2d3b555` (`level: align campus circulation with natural terrain`).
+`04b73c6` (`level: align campus circulation with natural terrain`).
 
 La iluminacion del mapa natural se reforzo para evitar vistas negras durante
 la revision: direccional a intensidad 8 y SkyLight a 1.5. Unreal confirmo la
-pasada y se registro en `209c291` (`level: brighten natural campus lighting`).
+pasada y se registro en `8da360c` (`level: brighten natural campus lighting`).
 
 La validacion final elimino duplicados de marcadores: el mapa queda con 19
 edificios, 2 avenidas, 2 senderos, 3 plazas, 3 puentes y 3 buffers de
-quebrada, con 173 actores totales. Resultado en `e7d33b9`.
+quebrada, con 173 actores totales. Resultado en `9934fff`.
 
 Se aplicaron materiales de lectura al layout: avenidas oscuras, senderos de
 tierra, plazas claras, puentes azules y buffers verdes para la quebrada. Se
-guardaron en `49dd482`.
+guardaron en `9311f06`.
 
 El mapa natural fue reiniciado desde el Landscape nativo: se eliminaron los
 edificios, marcadores, colinas de respaldo y demas actores del nivel. Quedan
 solo los proxies nativos del Landscape, con relieve esculpido/importado y
-material de Landscape aplicado. Commit `faece2e`.
+material de Landscape aplicado. Commit `19904b0`.
 
 Por solicitud del usuario, el nivel se vacio completamente para rehacer el
 terreno manualmente: se eliminaron Landscape, proxies, edificios y cualquier
 otro actor. Solo quedaron tres actores de iluminacion (`Natural_Sun`,
-`Natural_Sky` y `Natural_Atmosphere`). Commit `8332b9d`.
+`Natural_Sky` y `Natural_Atmosphere`). Commit `cda924b`.
 
 Se estabilizo el arranque jugable: queda un unico `PlayerStart_Campus_Natural`
 en una zona segura del campus y se eliminan duplicados al iniciar. Commit
-`0919217`.
+`8a08070`.

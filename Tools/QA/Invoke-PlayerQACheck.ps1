@@ -65,7 +65,7 @@ $ErrorActionPreference = "Stop"
 
 $RepoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\.."))
 $ExpectedBranch = "feature/v0.1-player-cameras"
-$MinimumCommit = "5eccd8e"
+$MinimumCommit = "26a14a4"
 $Checks = @()
 
 $RequiredProjectPaths = @(
